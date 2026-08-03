@@ -1,0 +1,1002 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Introducción al curso de Laboratorio de Física General I</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.18.1/dist/katex.min.css" integrity="sha384-1vdNCNel6Tx/NQa8IR1mGOGKsbGreCkOPfbtPPnUURJ5Tu2PRVfQ/7KLZC+Pi1p1" crossorigin="anonymous">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.18.1/dist/katex.min.js" integrity="sha384-ycJ6GAwiS15LoUPipwJOrWTvkUHl/YqELValBwI5I4awP1EeEQJYarj+w85ntcz7" crossorigin="anonymous"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.18.1/dist/contrib/auto-render.min.js" integrity="sha384-bjyGPfbij8/NDKJhSGZNP/khQVgtHUE5exjm4Ydllo42FwIgYsdLO2lXGmRBf5Mz" crossorigin="anonymous"></script>
+<style>
+  :root{
+    --ink:#152227;
+    --ink-soft:#33474d;
+    --paper:#eef2ee;
+    --paper-2:#e2e8e0;
+    --card:#f9faf7;
+    --line:#c3cec6;
+    --brass:#bd7a2c;
+    --brass-dark:#8f5c1f;
+    --tape:#e8b23a;
+    --tape-dark:#a9791c;
+    --good:#3f6e4c;
+    --bad:#a9432c;
+    --max-w:920px;
+    --radius:10px;
+    font-size:16px;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:"IBM Plex Sans", system-ui, sans-serif;
+    line-height:1.65;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3,h4{
+    font-family:"Space Grotesk", system-ui, sans-serif;
+    color:var(--ink);
+    margin:0 0 .5em 0;
+    letter-spacing:-0.01em;
+  }
+  .mono{font-family:"IBM Plex Mono", monospace;}
+  a{color:var(--brass-dark);}
+  a:hover{color:var(--brass);}
+
+  body{
+    background-image:
+      linear-gradient(var(--line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--line) 1px, transparent 1px);
+    background-size: 44px 44px;
+    background-position: -1px -1px;
+    background-attachment: fixed;
+  }
+  body::before{
+    content:"";
+    position:fixed; inset:0;
+    background:linear-gradient(180deg, rgba(238,242,238,.94), rgba(238,242,238,.88));
+    z-index:-1;
+  }
+
+  .wrap{max-width:var(--max-w); margin:0 auto; padding:0 22px;}
+
+  nav.topbar{
+    position:sticky; top:0; z-index:50;
+    background:rgba(21,34,39,.96);
+    backdrop-filter:blur(4px);
+    border-bottom:2px solid var(--brass);
+  }
+  nav.topbar .wrap{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:12px 22px; gap:14px; flex-wrap:wrap;
+  }
+  .brand{
+    color:#f2ede0; font-family:"Space Grotesk"; font-weight:600;
+    font-size:.95rem; letter-spacing:.02em;
+    display:flex; align-items:center; gap:8px;
+  }
+  .brand .dot{width:9px; height:9px; border-radius:50%; background:var(--tape); display:inline-block;}
+  .navlinks{display:flex; gap:4px; flex-wrap:wrap;}
+  .navlinks a{
+    color:#cfd8d2; text-decoration:none; font-size:.82rem;
+    padding:6px 10px; border-radius:6px; font-family:"IBM Plex Sans"; font-weight:500;
+    transition:background .15s, color .15s;
+    white-space:nowrap;
+  }
+  .navlinks a:hover{background:rgba(232,178,58,.14); color:#f2ede0;}
+
+  header.hero{
+    padding:56px 0 34px;
+    border-bottom:1px solid var(--line);
+  }
+  .kicker{
+    font-family:"IBM Plex Mono"; font-size:.75rem; letter-spacing:.14em;
+    text-transform:uppercase; color:var(--brass-dark); font-weight:600;
+    margin-bottom:14px; display:flex; align-items:center; gap:10px;
+  }
+  .kicker::before{content:""; width:26px; height:2px; background:var(--brass); display:inline-block;}
+  h1.title{font-size:clamp(2rem, 4.4vw, 2.9rem); max-width:15ch; line-height:1.08;}
+  .subtitle{font-size:1.05rem; color:var(--ink-soft); max-width:58ch; margin-top:10px;}
+  .hero-meta{
+    margin-top:22px; display:flex; gap:28px; flex-wrap:wrap;
+    font-family:"IBM Plex Mono"; font-size:.78rem; color:var(--ink-soft);
+  }
+  .hero-meta span b{color:var(--ink); font-weight:600;}
+
+  section{padding:52px 0;}
+  section + section{border-top:1px solid var(--line);}
+
+  .eyebrow{
+    font-family:"IBM Plex Mono"; font-size:.72rem; letter-spacing:.12em;
+    text-transform:uppercase; color:var(--brass-dark); font-weight:600; margin-bottom:8px;
+  }
+  h2.h{font-size:clamp(1.5rem, 2.6vw, 1.9rem);}
+  .lede{color:var(--ink-soft); max-width:64ch; margin-bottom:26px;}
+
+  p{max-width:70ch;}
+  ul, ol{max-width:66ch; padding-left:1.3em;}
+  li{margin-bottom:.4em;}
+
+  .card{
+    background:var(--card); border:1px solid var(--line); border-radius:var(--radius);
+    padding:22px 24px;
+  }
+
+  .callout{
+    border-left:3px solid var(--brass);
+    background:var(--card);
+    border-radius:0 var(--radius) var(--radius) 0;
+    padding:16px 20px; margin:22px 0;
+    max-width:70ch;
+  }
+  .callout .eyebrow{margin-bottom:6px;}
+
+  /* ============ EXPLORADOR DE ESCALAS ============ */
+  .explorer{
+    background:var(--ink); color:#eef2ee; border-radius:14px;
+    padding:30px 26px 26px; margin-top:8px;
+    box-shadow:0 18px 40px -20px rgba(21,34,39,.55);
+  }
+  .explorer-head{display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:14px; margin-bottom:20px;}
+  .explorer-head h3{color:#f2ede0; font-size:1.15rem; margin:0;}
+  .tabs{display:flex; gap:6px; background:rgba(255,255,255,.06); padding:4px; border-radius:8px;}
+  .tab-btn{
+    font-family:"IBM Plex Mono"; font-size:.76rem; font-weight:600; letter-spacing:.03em;
+    background:transparent; border:none; color:#cfd8d2; padding:7px 13px; border-radius:6px;
+    cursor:pointer; transition:background .15s, color .15s;
+  }
+  .tab-btn.active{background:var(--tape); color:#1a1406;}
+
+  .scale-card{
+    display:flex; gap:20px; align-items:center;
+    background:rgba(255,255,255,.045); border:1px solid rgba(255,255,255,.09);
+    border-radius:10px; padding:20px; margin-bottom:18px;
+    min-height:104px;
+  }
+  .scale-icon{font-size:2.6rem; line-height:1; flex-shrink:0; width:56px; text-align:center;}
+  .scale-exp{font-family:"IBM Plex Mono"; font-size:1.6rem; color:var(--tape); font-weight:600; white-space:nowrap;}
+  .scale-exp sup{font-size:.62em;}
+  .scale-desc-wrap{flex:1; min-width:180px;}
+  .scale-label{font-family:"Space Grotesk"; font-weight:600; font-size:1.05rem; color:#f6f4ec; margin-bottom:3px;}
+  .scale-desc{font-size:.88rem; color:#c2ccc6;}
+
+  .ruler-row{display:flex; align-items:center; gap:14px;}
+  input[type=range]{
+    -webkit-appearance:none; appearance:none;
+    flex:1; height:6px; border-radius:3px;
+    background:linear-gradient(90deg, var(--brass), var(--tape));
+    outline:none;
+  }
+  input[type=range]::-webkit-slider-thumb{
+    -webkit-appearance:none; appearance:none;
+    width:20px; height:20px; border-radius:50%;
+    background:#fffaf0; border:3px solid var(--tape-dark);
+    cursor:pointer; box-shadow:0 2px 6px rgba(0,0,0,.4);
+  }
+  input[type=range]::-moz-range-thumb{
+    width:20px; height:20px; border-radius:50%;
+    background:#fffaf0; border:3px solid var(--tape-dark); cursor:pointer;
+  }
+  .ruler-endcap{font-family:"IBM Plex Mono"; font-size:.72rem; color:#9aa6a0; width:52px; text-align:center;}
+
+  .explorer-hint{margin-top:16px; font-size:.8rem; color:#9aa6a0; font-family:"IBM Plex Mono";}
+
+  /* ============ CALCULADORA DE ORDEN DE MAGNITUD ============ */
+  .calc-box{
+    display:flex; gap:14px; align-items:center; flex-wrap:wrap;
+    background:var(--card); border:1px dashed var(--brass); border-radius:var(--radius);
+    padding:18px 20px; margin-top:18px;
+  }
+  .calc-box label{font-family:"IBM Plex Mono"; font-size:.78rem; color:var(--ink-soft); font-weight:600;}
+  .calc-box input[type=text]{
+    font-family:"IBM Plex Mono"; font-size:1rem; padding:8px 10px;
+    border:1px solid var(--line); border-radius:6px; width:170px; background:#fff; color:var(--ink);
+  }
+  .calc-result{
+    font-family:"IBM Plex Mono"; font-size:.95rem; color:var(--good); font-weight:600;
+    min-height:1.4em;
+  }
+
+  /* TABLES */
+  table{
+    width:100%; border-collapse:collapse; margin:18px 0 6px;
+    font-size:.9rem; background:var(--card); border-radius:var(--radius); overflow:hidden;
+  }
+  caption{
+    caption-side:top; text-align:left; font-family:"IBM Plex Mono"; font-size:.74rem;
+    text-transform:uppercase; letter-spacing:.08em; color:var(--brass-dark); font-weight:600;
+    margin-bottom:8px;
+  }
+  th, td{
+    text-align:left; padding:9px 14px; border-bottom:1px solid var(--line); vertical-align:top;
+  }
+  thead th{
+    background:var(--ink); color:#eef2ee; font-family:"Space Grotesk"; font-weight:500;
+    font-size:.82rem;
+  }
+  tbody tr:nth-child(even){background:var(--paper-2);}
+  td.mono, th.mono{font-family:"IBM Plex Mono";}
+  .tag{
+    display:inline-block; font-family:"IBM Plex Mono"; font-size:.66rem; font-weight:600;
+    background:var(--tape); color:#3a2a04; padding:1px 7px; border-radius:10px; margin-left:6px;
+  }
+
+  /* WORKED EXAMPLES */
+  .example{
+    background:var(--card); border:1px solid var(--line); border-radius:var(--radius);
+    padding:20px 22px; margin:18px 0;
+  }
+  .example h4{
+    font-size:.98rem; display:flex; align-items:center; gap:8px; margin-bottom:10px;
+  }
+  .example h4::before{
+    content:"⚙"; color:var(--brass-dark); font-size:1em;
+  }
+  .steps{counter-reset:step; list-style:none; padding-left:0; margin:10px 0 0;}
+  .steps li{
+    counter-increment:step; position:relative; padding-left:34px; margin-bottom:12px; max-width:64ch;
+  }
+  .steps li::before{
+    content:counter(step); position:absolute; left:0; top:0;
+    width:22px; height:22px; border-radius:50%; background:var(--brass);
+    color:#fff8ec; font-family:"IBM Plex Mono"; font-size:.72rem; font-weight:700;
+    display:flex; align-items:center; justify-content:center;
+  }
+  .eq{
+    background:var(--paper-2); border-radius:8px;
+    padding:16px 18px; margin:14px 0; overflow-x:auto;
+  }
+  .eq .katex-display{margin:0;}
+  .eq .katex{font-size:1.05em;}
+
+  .video-embed{
+    position:relative; width:100%; max-width:520px; padding-bottom:min(56.25%, 292.5px);
+    height:0; margin:16px 0 6px; border-radius:8px; overflow:hidden;
+    border:1px solid var(--line); background:#000;
+  }
+  .video-embed iframe{position:absolute; top:0; left:0; width:100%; height:100%; border:0;}
+  .video-caption{font-size:.78rem; color:var(--ink-soft); font-family:"IBM Plex Mono"; margin-top:6px;}
+
+  .grid2{display:grid; grid-template-columns:1fr 1fr; gap:20px;}
+  @media (max-width:720px){ .grid2{grid-template-columns:1fr;} }
+
+  .rules-grid{display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-top:16px;}
+  @media (max-width:640px){ .rules-grid{grid-template-columns:1fr;} }
+  .rule-card{background:var(--card); border:1px solid var(--line); border-radius:var(--radius); padding:16px 18px;}
+  .rule-card .n{font-family:"IBM Plex Mono"; color:var(--brass-dark); font-weight:700; font-size:.8rem;}
+
+  /* ============ QUIZ ============ */
+  .quiz{
+    background:var(--card); border:1px solid var(--line); border-radius:var(--radius);
+    padding:22px 24px; margin:30px 0 6px;
+  }
+  .quiz-eyebrow{
+    font-family:"IBM Plex Mono"; font-size:.7rem; letter-spacing:.1em; text-transform:uppercase;
+    color:var(--brass-dark); font-weight:700; margin-bottom:10px; display:flex; align-items:center; gap:8px;
+  }
+  .quiz-eyebrow::before{content:"✎";}
+  .quiz-q{font-family:"Space Grotesk"; font-weight:600; font-size:1.02rem; margin-bottom:14px; max-width:66ch;}
+  .quiz-options{display:flex; flex-direction:column; gap:8px; max-width:66ch;}
+  .quiz-option{
+    text-align:left; background:#fff; border:1.5px solid var(--line); border-radius:8px;
+    padding:10px 14px; font-family:"IBM Plex Sans"; font-size:.9rem; color:var(--ink);
+    cursor:pointer; transition:border-color .15s, background .15s;
+  }
+  .quiz-option:hover:not(:disabled){border-color:var(--brass);}
+  .quiz-option.correct{border-color:var(--good); background:#e7f2ea; font-weight:600;}
+  .quiz-option.incorrect{border-color:var(--bad); background:#fbeae5;}
+  .quiz-option:disabled{cursor:default;}
+  .quiz-feedback{
+    margin-top:14px; font-size:.88rem; padding:12px 14px; border-radius:8px;
+    display:none; max-width:66ch;
+  }
+  .quiz-feedback.show{display:block;}
+  .quiz-feedback.ok{background:#e7f2ea; color:#204a2c; border-left:3px solid var(--good);}
+  .quiz-feedback.bad{background:#fbeae5; color:#7a2d1c; border-left:3px solid var(--bad);}
+  .quiz-retry{
+    margin-top:10px; background:none; border:none; color:var(--brass-dark);
+    font-family:"IBM Plex Mono"; font-size:.76rem; text-decoration:underline; cursor:pointer;
+    padding:0; display:none;
+  }
+  .quiz-retry.show{display:inline-block;}
+
+  footer{
+    padding:40px 0 60px; border-top:2px solid var(--brass);
+    background:var(--ink); color:#c2ccc6;
+  }
+  footer a{color:var(--tape);}
+  footer h3{color:#f2ede0; font-size:1rem;}
+  footer .wrap{font-size:.85rem;}
+  .credit-block{margin-top:14px; padding-top:14px; border-top:1px solid rgba(255,255,255,.12);}
+
+  ::selection{background:var(--tape); color:#1a1406;}
+
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    *{transition:none !important;}
+  }
+</style>
+</head>
+<body>
+
+<nav class="topbar">
+  <div class="wrap">
+    <div class="brand"><span class="dot"></span>Laboratorio de Física General I — TEC</div>
+    <div class="navlinks">
+      <a href="#alcance">Qué estudia la física</a>
+      <a href="#escala">Órdenes de magnitud</a>
+      <a href="#unidades">Unidades SI</a>
+      <a href="#prefijos">Prefijos</a>
+      <a href="#conversion">Conversión</a>
+      <a href="#cifras">Cifras significativas</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="kicker">Introducción al curso · Física General I</div>
+    <h1 class="title">Mediciones, unidades y el lenguaje de la física</h1>
+    <p class="subtitle">Estos son los primeros conceptos con los que vas a trabajar durante todo el curso: qué estudia la física, cómo hablamos de tamaños enormes o diminutos, qué es una unidad, cómo convertir entre unidades y cómo reportar una medición con la precisión que realmente tiene. No hace falta saber física de antemano — solo lectura con calma. Cada tema trae ejemplos y una pregunta corta al final para que compruebes si te quedó claro.</p>
+    <div class="hero-meta">
+      <span>🧭 <b>Para quienes empiezan en física</b></span>
+      <span>⏱ <b>~20 min</b> de lectura</span>
+      <span>✍️ <b>Autora:</b> Profa. Evar Elena Sevilla Quesada</span>
+    </div>
+  </div>
+</header>
+
+<!-- ============ 1. ALCANCE ============ -->
+<section id="alcance">
+  <div class="wrap">
+    <div class="eyebrow">01 · El objeto de estudio</div>
+    <h2 class="h">¿Qué estudia la física?</h2>
+    <p class="lede">La física es la ciencia que estudia cómo se comportan la materia (todo lo que tiene masa y ocupa espacio), la energía, el espacio y el tiempo. Suena enorme — y lo es. Lo interesante es que, para explicar tantas cosas distintas, no hacen falta miles de reglas: alcanza con un puñado de leyes generales que se repiten una y otra vez, en escalas completamente diferentes.</p>
+
+    <p>Pensá en dos situaciones que parecen no tener nada en común: una manzana que cae de un árbol, y una galaxia entera girando sobre sí misma a millones de años luz de distancia. Ambas se explican con la misma ley: la gravedad. Eso es lo que hace útil a la física — fenómenos que a simple vista son completamente distintos terminan estando gobernados por las mismas reglas.</p>
+
+    <p>Por eso la meta de la física no es memorizar datos sueltos, sino encontrar la menor cantidad posible de principios generales que expliquen la mayor cantidad posible de fenómenos. Un ejemplo cotidiano: una papa frita, la batería de un carro y el resorte de un reloj no tienen nada en común a simple vista. Pero los tres almacenan y liberan energía, y los tres obedecen la misma ley de conservación de la energía (que dice, en pocas palabras, que la energía no se crea ni se destruye, solo cambia de forma). Entender esa única ley evita tener que aprender un caso distinto para cada objeto.</p>
+
+    <p>Y acá está la conexión con el laboratorio: si las mismas leyes rigen todas las escalas, la única forma de comprobar si una ley realmente describe la realidad es <em>medir con cuidado</em> y comparar lo que predice la teoría con lo que se observa. Medir, registrar y calcular con las unidades correctas no es un trámite del curso — es, literalmente, el método con el que la física se corrige a sí misma cuando se equivoca.</p>
+
+    <div class="callout">
+      <div class="eyebrow">Por qué importan las unidades y las escalas</div>
+      <p style="margin:0">Una ley física puede aplicarse en cualquier escala, pero una <em>medida</em> solo tiene sentido si usa una unidad adecuada a lo que se mide. Decir que dos galaxias están separadas por "9 460 000 000 000 000 000 centímetros" es correcto, pero tan incómodo de leer que en la práctica resulta inútil. Lo mismo ocurre al revés: expresar el diámetro de un átomo en kilómetros daría un número como "0,0000000000001 km", con tantos ceros que ningún dato útil queda a simple vista. En ambos casos la unidad elegida no está a la escala de lo que se mide. Para resolver justamente ese problema existen dos herramientas que vas a conocer en esta misma página: el <a href="#escala">orden de magnitud</a> y los <a href="#prefijos">prefijos métricos</a>.</p>
+    </div>
+
+    <h3 style="margin-top:34px; font-size:1.15rem;">Modelo, teoría y ley: tres palabras que no son sinónimos</h3>
+    <p>En una conversación cotidiana usamos estas tres palabras casi de forma intercambiable. En ciencia, cada una significa algo distinto — y confundirlas lleva a malentendidos comunes.</p>
+
+    <p>Decir "es solo una teoría" en el lenguaje diario suena a "es solo una opinión sin comprobar". En ciencia significa lo contrario: una <b>teoría</b> es una explicación que ya fue puesta a prueba muchísimas veces, por distintos grupos de científicos, en distintos lugares del mundo, sin que ningún experimento la haya logrado refutar todavía. No es una idea provisional: es de las afirmaciones más confiables que existen dentro de la ciencia.</p>
+
+    <p>Una <b>ley</b> es, en cierto sentido, una teoría particularmente bien establecida y tan general que puede resumirse en una fórmula matemática corta. Un ejemplo que vas a usar todo el semestre es la segunda ley de Newton, que se escribe \(F = ma\) y relaciona la fuerza que se aplica sobre un objeto (\(F\)), su masa (\(m\)) y la aceleración que produce (\(a\)).</p>
+
+    <p>Un <b>modelo</b> es distinto: es una versión simplificada de algo demasiado complicado, demasiado pequeño o demasiado lejano para observarlo directamente. No pretende ser exacto en cada detalle — solo busca ser útil. El ejemplo clásico es imaginar un átomo como un sistema solar en miniatura, con electrones "orbitando" alrededor de un núcleo, igual que los planetas orbitan al Sol. Esa imagen no es realmente cómo se ve un átomo por dentro (los electrones no giran en órbitas como pequeños planetas), pero durante décadas fue suficiente para predecir correctamente cómo los átomos emiten luz. Un modelo puede estar "equivocado" en algunos detalles y seguir siendo enormemente útil.</p>
+
+    <p>No hace falta llegar hasta el átomo para encontrar un modelo — vas a tener uno en tus propias manos en el laboratorio. Pensá en cualquier objeto moviéndose en la vida cotidiana: una pelota rodando por el pasto, un carro avanzando por una calle destapada. Ahí actúan al mismo tiempo la fricción, la resistencia del aire, las irregularidades de la superficie y otras fuerzas pequeñas, difíciles de aislar o de medir por separado — esa es la situación "real" y complicada. Cuando trabajás con un <b>carrito</b> sobre un <b>riel</b> casi sin fricción, estás construyendo una versión simplificada de esa misma situación: un sistema donde se elimina (o se reduce al mínimo) la mayoría de esas complicaciones, específicamente para poder estudiar cómo se relacionan el <b>tiempo</b>, el <b>desplazamiento</b>, la <b>velocidad</b> y la <b>aceleración</b> de un objeto en movimiento, sin que otras fuerzas oculten esa relación. No es "hacer trampa" ni simplificar de más: es exactamente la misma estrategia de toda la física — entender primero lo esencial en una situación controlada, y recién después ir agregando la complejidad real (fricción, superficies irregulares, ángulos) sobre esa base ya comprendida.</p>
+
+    <p>Lo que conecta a las tres ideas —modelo, teoría y ley— es que ninguna se acepta porque "suena razonable" o porque alguien con autoridad la propuso: se aceptan porque resisten la comprobación experimental, y se corrigen o se abandonan en el momento en que un experimento bien hecho las contradice. Ese carrito sobre el riel, midiendo una y otra vez, es esa comprobación en acción.</p>
+
+    <div class="quiz">
+      <div class="quiz-eyebrow">Comprobá lo que entendiste</div>
+      <div class="quiz-q">Armás un carrito sobre un riel casi sin fricción para estudiar cómo se relacionan el tiempo, el desplazamiento, la velocidad y la aceleración de un objeto en movimiento. ¿Por qué se dice que ese sistema (carrito + riel) es un <b>modelo</b>, y no simplemente la situación real de cualquier objeto moviéndose —como una pelota rodando por el pasto o un carro por una calle destapada?</div>
+      <div class="quiz-options">
+        <button class="quiz-option" data-correct="false" data-feedback="El carrito y el riel sí son objetos físicos reales, con los que vas a medir de verdad — la idea de 'modelo' no es que sea imaginario, sino que simplifica una situación real.">Porque el carrito y el riel no son objetos reales: son solo un dibujo imaginario.</button>
+        <button class="quiz-option" data-correct="true" data-feedback="Exacto: a diferencia de una pelota rodando por el pasto o un carro por una calle destapada —donde actúan fricción, aire e irregularidades imposibles de aislar—, el riel elimina la mayoría de esas fuerzas para que puedas estudiar solamente la relación entre tiempo, desplazamiento, velocidad y aceleración.">Porque, a diferencia de un objeto moviéndose en la vida cotidiana —con fricción, aire, superficie irregular—, el riel elimina la mayoría de esas fuerzas para que puedas aislar y medir la relación entre tiempo, desplazamiento, velocidad y aceleración.</button>
+        <button class="quiz-option" data-correct="false" data-feedback="Al contrario: la diferencia entre el carrito sobre el riel y un objeto cualquiera moviéndose en el mundo real (con fricción, aire, superficies irregulares) es precisamente lo que lo convierte en un modelo simplificado.">Porque un carrito sobre un riel se comporta exactamente igual que una pelota rodando por el pasto, sin ninguna diferencia entre ambas situaciones.</button>
+        <button class="quiz-option" data-correct="false" data-feedback="Es justo lo contrario: en el laboratorio vas a medir constantemente —posición, tiempo, desplazamiento— y esas mediciones son la forma de poner a prueba lo que predice el modelo.">Porque en un laboratorio nunca se hacen mediciones, solo se observa el movimiento.</button>
+      </div>
+      <div class="quiz-feedback"></div>
+      <button class="quiz-retry">Volver a intentar</button>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 2. ESCALA / ORDEN DE MAGNITUD ============ -->
+<section id="escala">
+  <div class="wrap">
+    <div class="eyebrow">02 · De protones a galaxias</div>
+    <h2 class="h">Órdenes de magnitud: cómo hablar de tamaños extremos</h2>
+    <p class="lede">La física describe fenómenos que van desde el interior de un protón —mucho más pequeño que un átomo— hasta el universo observable entero. Ningún ser humano tiene una intuición natural para comparar cosas tan distintas: nuestro cerebro está calibrado para el mundo de tamaño humano, el de los centímetros y los metros. Por eso los científicos usan una herramienta llamada <b>orden de magnitud</b>.</p>
+
+    <p>Antes de definirlo, un repaso rápido de algo que quizás ya viste en matemáticas: una <b>potencia de 10</b> es simplemente 10 multiplicado por sí mismo varias veces. \(10^{2}\) significa \(10 \times 10 = 100\). \(10^{3}\) significa \(10 \times 10 \times 10 = 1000\). Los exponentes negativos representan fracciones: \(10^{-2} = \dfrac{1}{100} = 0{,}01\). Cuantas más potencias de 10 de diferencia hay entre dos números, más distintos son en tamaño — y en física esa diferencia puede ser de decenas de potencias.</p>
+
+    <p>El <b>orden de magnitud</b> de un número es, entonces, la potencia de 10 más cercana a ese número: una forma de responder aproximadamente "¿qué tan grande es esto?" sin preocuparse por los decimales exactos. Por ejemplo, \(450\) y \(250\) son números distintos, pero ambos están "cerca" de \(10^{2}\) — esa cercanía a una misma potencia de 10 es justamente lo que el orden de magnitud captura.</p>
+
+    <h3 style="margin-top:34px; font-size:1.15rem;">La notación "E" de la calculadora y de Excel</h3>
+    <p>En el laboratorio vas a procesar casi todos tus datos en una hoja de cálculo como Excel o Google Sheets, y ahí la notación científica se escribe distinto. En lugar de \(4{,}5 \times 10^{3}\), un programa de este tipo (o tu propia calculadora científica) muestra <span class="mono">4.5E+03</span>. La letra <b>E</b> reemplaza al "× 10 elevado a", y significa exactamente lo mismo — solo cambia la forma de escribirlo en pantalla.</p>
+
+    <table>
+      <caption>Misma cantidad, dos formas de escribirla</caption>
+      <thead><tr><th class="mono">Notación científica</th><th class="mono">Notación "E" (Excel / calculadora)</th><th>Valor o ejemplo</th></tr></thead>
+      <tbody>
+        <tr><td>\(4{,}5 \times 10^{3}\)</td><td class="mono">4.5E+03</td><td>4500</td></tr>
+        <tr><td>\(2{,}3 \times 10^{-5}\)</td><td class="mono">2.3E-05</td><td>0,000023</td></tr>
+        <tr><td>\(1{,}6 \times 10^{-19}\)</td><td class="mono">1.6E-19</td><td>carga eléctrica de un electrón, en C</td></tr>
+        <tr><td>\(6{,}02 \times 10^{23}\)</td><td class="mono">6.02E+23</td><td>número de Avogadro</td></tr>
+      </tbody>
+    </table>
+
+    <p style="margin-top:14px">Para escribir un número así directamente en una celda de Excel, se teclea del mismo modo: por ejemplo, <span class="mono">1.5E-3</span> en vez de \(1{,}5 \times 10^{-3}\). Vale la pena reconocer ambas formas de memoria, porque tus propios datos de laboratorio —tiempos muy cortos medidos con un sensor, distancias pequeñas, rapideces— muchas veces te van a aparecer en pantalla exactamente así.</p>
+
+    <div class="calc-box">
+      <label for="omInput">Probá con tu propio número (funciona con notación "E", igual que en Excel):</label>
+      <input type="text" id="omInput" placeholder="ej. 640 o 3.2E-5" inputmode="decimal">
+      <span class="calc-result" id="omResult"></span>
+    </div>
+
+    <p style="margin-top:26px">Explorá abajo el rango completo que cubre la física, desde el interior de un protón hasta el borde del universo observable. Cambiá de pestaña para ver longitud, masa o tiempo, y movés el control para saltar de escala en escala.</p>
+
+    <div class="explorer">
+      <div class="explorer-head">
+        <h3>Explorador de escalas</h3>
+        <div class="tabs" id="tabs">
+          <button class="tab-btn active" data-tab="length">Longitud</button>
+          <button class="tab-btn" data-tab="mass">Masa</button>
+          <button class="tab-btn" data-tab="time">Tiempo</button>
+        </div>
+      </div>
+
+      <div class="scale-card">
+        <div class="scale-icon" id="scaleIcon">⚛️</div>
+        <div>
+          <div class="scale-exp mono" id="scaleExp">10<sup>-15</sup> m</div>
+        </div>
+        <div class="scale-desc-wrap">
+          <div class="scale-label" id="scaleLabel">—</div>
+          <div class="scale-desc" id="scaleDesc">—</div>
+        </div>
+      </div>
+
+      <div class="ruler-row">
+        <span class="ruler-endcap" id="rulerMin">10⁻¹⁵</span>
+        <input type="range" id="scaleSlider" min="0" max="12" step="1" value="0">
+        <span class="ruler-endcap" id="rulerMax">10²⁶</span>
+      </div>
+      <div class="explorer-hint">Cada paso del control equivale a un salto real de orden de magnitud — no es una escala lineal.</div>
+    </div>
+
+    <div class="quiz">
+      <div class="quiz-eyebrow">Comprobá lo que entendiste</div>
+      <div class="quiz-q">Un sensor de tiempo del laboratorio te entrega un dato en Excel escrito como <span class="mono">2.5E-03</span>. ¿Cuál es ese valor en notación científica convencional?</div>
+      <div class="quiz-options">
+        <button class="quiz-option" data-correct="true" data-feedback="Correcto: la letra E en Excel reemplaza al '× 10 elevado a', así que 2.5E-03 significa 2,5 × 10⁻³ (es decir, 0,0025 s).">2,5 × 10⁻³</button>
+        <button class="quiz-option" data-correct="false" data-feedback="Revisá el signo del exponente: E-03 significa un exponente negativo (dividir entre una potencia de 10), no positivo. 2.5E-03 = 2,5 × 10⁻³, no 10³.">2,5 × 10³</button>
+        <button class="quiz-option" data-correct="false" data-feedback="Ese valor corresponde a otro número: 0,25 × 10⁻³ es igual a 2,5 × 10⁻⁴, no a 2,5 × 10⁻³.">0,25 × 10⁻³</button>
+        <button class="quiz-option" data-correct="false" data-feedback="Revisá el exponente: E-03 significa 10⁻³, no 10⁻².">2,5 × 10⁻²</button>
+      </div>
+      <div class="quiz-feedback"></div>
+      <button class="quiz-retry">Volver a intentar</button>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 3. UNIDADES SI ============ -->
+<section id="unidades">
+  <div class="wrap">
+    <div class="eyebrow">03 · El vocabulario común</div>
+    <h2 class="h">Unidades del Sistema Internacional (SI)</h2>
+    <p class="lede">Cuando decís que algo "mide 10", esa frase todavía no dice nada por sí sola — ¿10 qué? ¿10 centímetros, 10 kilómetros, 10 pasos? Una <b>cantidad física</b> (como la longitud, la masa o el tiempo) solo se vuelve útil cuando se expresa junto con una <b>unidad</b>: un valor de referencia acordado, contra el cual se compara todo lo que se mide. Decir "10 metros" sí comunica algo, porque todo el mundo comparte la misma idea de cuánto es un metro.</p>
+
+    <p>El problema histórico es que distintos países —e incluso distintos oficios dentro de un mismo país— usaron patrones diferentes: pies, codos, libras, varas. Para evitar ese caos, casi todos los países del mundo adoptaron un mismo sistema: el <b>Sistema Internacional de Unidades</b>, conocido como <b>SI</b> por sus siglas en francés (<em>Système International d'Unités</em>). Costa Rica lo usa oficialmente, y es el sistema con el que vas a trabajar durante todo el curso.</p>
+
+    <p>El SI se construye sobre siete <b>cantidades base</b>, elegidas porque se pueden medir con muchísima precisión y porque son independientes entre sí (ninguna se puede calcular a partir de las otras). Pensalas como piezas básicas de un juego de construcción: todas las demás cantidades físicas —área, volumen, rapidez, densidad— se arman combinando estas siete, y por eso se llaman <b>cantidades derivadas</b>.</p>
+
+    <table>
+      <caption>Las siete cantidades base del SI</caption>
+      <thead><tr><th>Cantidad física</th><th class="mono">Unidad</th><th class="mono">Símbolo</th></tr></thead>
+      <tbody>
+        <tr><td>Longitud</td><td class="mono">metro</td><td class="mono">m</td></tr>
+        <tr><td>Masa</td><td class="mono">kilogramo</td><td class="mono">kg</td></tr>
+        <tr><td>Tiempo</td><td class="mono">segundo</td><td class="mono">s</td></tr>
+        <tr><td>Corriente eléctrica</td><td class="mono">amperio</td><td class="mono">A</td></tr>
+        <tr><td>Temperatura termodinámica</td><td class="mono">kelvin</td><td class="mono">K</td></tr>
+        <tr><td>Cantidad de sustancia</td><td class="mono">mol</td><td class="mono">mol</td></tr>
+        <tr><td>Intensidad luminosa</td><td class="mono">candela</td><td class="mono">cd</td></tr>
+      </tbody>
+    </table>
+
+    <p style="margin-top:22px">Fijate cómo se arman algunas de las cantidades derivadas más comunes combinando cantidades base — y a qué se parece cada una en la vida diaria:</p>
+
+    <table>
+      <caption>Ejemplos de cantidades derivadas</caption>
+      <thead><tr><th>Cantidad</th><th>Cómo se arma</th><th>Se parece a...</th><th class="mono">Unidad</th></tr></thead>
+      <tbody>
+        <tr><td>Área</td><td>longitud × longitud</td><td>el tamaño de una hoja de papel</td><td class="mono">m² (metro cuadrado)</td></tr>
+        <tr><td>Volumen</td><td>longitud × longitud × longitud</td><td>cuánto líquido cabe en una botella</td><td class="mono">m³ (metro cúbico)</td></tr>
+        <tr><td>Rapidez</td><td>longitud ÷ tiempo</td><td>qué tan rápido caminás o va un carro</td><td class="mono">m/s (metro por segundo)</td></tr>
+        <tr><td>Densidad</td><td>masa ÷ volumen</td><td>por qué una piedra se hunde y una esponja flota</td><td class="mono">kg/m³ (kilogramo por metro cúbico)</td></tr>
+      </tbody>
+    </table>
+
+    <p style="margin-top:18px">Estas cuatro cantidades derivadas —área, volumen, rapidez y densidad— son las que más vas a usar en las primeras semanas del curso, y más adelante vas a ir sumando otras (fuerza, energía, y así sucesivamente) a medida que las necesites.</p>
+
+    <p style="margin-top:22px">Tres de las siete unidades base sostienen casi todo lo que vas a ver al principio del curso, y su definición cambió con el tiempo para ganar precisión:</p>
+    <div class="grid2" style="margin-top:12px">
+      <div class="card">
+        <h4 style="margin:0 0 6px; font-family:'Space Grotesk'">El segundo</h4>
+        <p style="margin:0; font-size:.92rem">Se define a partir de vibraciones de átomos de cesio: 9 192 631 770 vibraciones equivalen a un segundo. Antes se definía a partir de la rotación de la Tierra, pero esa rotación se desacelera muy lentamente con el tiempo — y un patrón de referencia no puede depender de algo que cambia.</p>
+      </div>
+      <div class="card">
+        <h4 style="margin:0 0 6px; font-family:'Space Grotesk'">El metro</h4>
+        <p style="margin:0; font-size:.92rem">Hoy se define como la distancia que recorre la luz en el vacío en 1/299 792 458 de segundo. Antes se definía con una barra física de metal guardada en Francia; ligarlo a la velocidad de la luz (que es siempre la misma) lo hizo mucho más preciso y reproducible en cualquier laboratorio del mundo, sin necesidad de viajar a ver la barra original.</p>
+      </div>
+      <div class="card">
+        <h4 style="margin:0 0 6px; font-family:'Space Grotesk'">El kilogramo</h4>
+        <p style="margin:0; font-size:.92rem">Desde 1795 se definía con un cilindro físico de metal guardado cerca de París — que con el tiempo perdió una pequeñísima cantidad de masa, lo cual era un problema si es el patrón de referencia. Desde 2019 se redefine a partir de la constante de Planck, un valor de referencia fijo que no cambia sin importar dónde o cuándo se mida (la vas a estudiar más adelante en el curso).</p>
+      </div>
+    </div>
+
+    <div class="quiz">
+      <div class="quiz-eyebrow">Comprobá lo que entendiste</div>
+      <div class="quiz-q">¿Cuál de las siguientes es una cantidad <b>derivada</b>, y no una de las siete cantidades base del SI?</div>
+      <div class="quiz-options">
+        <button class="quiz-option" data-correct="false" data-feedback="La masa sí es una de las siete cantidades base del SI — se mide en kilogramos y no se calcula a partir de otras cantidades.">Masa</button>
+        <button class="quiz-option" data-correct="false" data-feedback="El tiempo también es una cantidad base del SI, medida en segundos.">Tiempo</button>
+        <button class="quiz-option" data-correct="true" data-feedback="Correcto: la rapidez se obtiene dividiendo una longitud entre un tiempo (m/s), por eso es una cantidad derivada — se arma combinando dos cantidades base, no es una de ellas.">Rapidez</button>
+        <button class="quiz-option" data-correct="false" data-feedback="La temperatura termodinámica también es una de las siete cantidades base, medida en kelvin.">Temperatura</button>
+      </div>
+      <div class="quiz-feedback"></div>
+      <button class="quiz-retry">Volver a intentar</button>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 4. PREFIJOS ============ -->
+<section id="prefijos">
+  <div class="wrap">
+    <div class="eyebrow">04 · Escalar sin inventar unidades nuevas</div>
+    <h2 class="h">Prefijos métricos</h2>
+    <p class="lede">Así como en el lenguaje diario decimos "un cuarto de hora" en vez de "15 minutos", o "un millón de colones" en vez de escribir seis ceros, el sistema métrico usa <b>prefijos</b> para no tener que escribir números larguísimos ni inventar una unidad nueva para cada escala. Un prefijo es simplemente una etiqueta corta que representa multiplicar (o dividir) por una potencia de 10.</p>
+
+    <table>
+      <caption>Prefijos del SI y sus factores</caption>
+      <thead><tr><th class="mono">Factor</th><th>Prefijo</th><th class="mono">Símbolo</th><th class="mono">Factor</th><th>Prefijo</th><th class="mono">Símbolo</th></tr></thead>
+      <tbody>
+        <tr><td class="mono">10²⁴</td><td>yotta</td><td class="mono">Y</td><td class="mono">10⁻²⁴</td><td>yocto</td><td class="mono">y</td></tr>
+        <tr><td class="mono">10²¹</td><td>zetta</td><td class="mono">Z</td><td class="mono">10⁻²¹</td><td>zepto</td><td class="mono">z</td></tr>
+        <tr><td class="mono">10¹⁸</td><td>exa</td><td class="mono">E</td><td class="mono">10⁻¹⁸</td><td>atto</td><td class="mono">a</td></tr>
+        <tr><td class="mono">10¹⁵</td><td>peta</td><td class="mono">P</td><td class="mono">10⁻¹⁵</td><td>femto</td><td class="mono">f</td></tr>
+        <tr><td class="mono">10¹²</td><td>tera</td><td class="mono">T</td><td class="mono">10⁻¹²</td><td>pico</td><td class="mono">p</td></tr>
+        <tr><td class="mono">10⁹</td><td>giga</td><td class="mono">G</td><td class="mono">10⁻⁹</td><td>nano<span class="tag">frecuente</span></td><td class="mono">n</td></tr>
+        <tr><td class="mono">10⁶</td><td>mega<span class="tag">frecuente</span></td><td class="mono">M</td><td class="mono">10⁻⁶</td><td>micro<span class="tag">frecuente</span></td><td class="mono">µ</td></tr>
+        <tr><td class="mono">10³</td><td>kilo<span class="tag">frecuente</span></td><td class="mono">k</td><td class="mono">10⁻³</td><td>mili<span class="tag">frecuente</span></td><td class="mono">m</td></tr>
+        <tr><td class="mono">10²</td><td>hecto</td><td class="mono">h</td><td class="mono">10⁻²</td><td>centi<span class="tag">frecuente</span></td><td class="mono">c</td></tr>
+        <tr><td class="mono">10¹</td><td>deca</td><td class="mono">da</td><td class="mono">10⁻¹</td><td>deci</td><td class="mono">d</td></tr>
+      </tbody>
+    </table>
+    <p style="font-size:.85rem; color:var(--ink-soft); margin-top:2px">Los marcados como "frecuente" son los que más vas a encontrar en el curso; el resto existe para escalas que rara vez aparecen fuera de campos muy especializados.</p>
+
+    <div class="callout">
+      <div class="eyebrow">Una sola regla que no se puede romper</div>
+      <p style="margin:0">Los prefijos <b>no se combinan entre sí</b>. Por ejemplo, "kilómetro" (mil metros) es válido, pero no existe el "kilo-kilómetro": si el número resultante cae entre dos prefijos, se elige el más cercano, nunca se apilan dos. El único caso donde esto genera confusión al principio es la masa: como la unidad base ya es el <span class="mono">kilogramo</span> (no el gramo), los prefijos siempre se aplican sobre <span class="mono">gramo</span>. Así, mil kilogramos no son un "kilo-kilogramo": son <span class="mono">10³ kg = 10⁶ g = 1 Mg</span> (un megagramo, también llamado tonelada métrica).</p>
+    </div>
+
+    <div class="quiz">
+      <div class="quiz-eyebrow">Comprobá lo que entendiste</div>
+      <div class="quiz-q">¿Cuál de estas expresiones <b>no</b> es válida según las reglas de los prefijos métricos?</div>
+      <div class="quiz-options">
+        <button class="quiz-option" data-correct="false" data-feedback="Sí es válida: 'mega' es un único prefijo (10⁶) aplicado sobre gramos, sin combinarse con ningún otro.">2 Mg (megagramos)</button>
+        <button class="quiz-option" data-correct="true" data-feedback="Correcto: 'kilo' y 'mega' son dos prefijos distintos combinados en una sola palabra, y eso no está permitido. Si el número cae entre dos prefijos, se elige uno solo — el más cercano — nunca se apilan dos.">4 kMm (kilomegámetros)</button>
+        <button class="quiz-option" data-correct="false" data-feedback="Sí es válida: 'micro' es un único prefijo (10⁻⁶) aplicado sobre segundos.">7 µs (microsegundos)</button>
+        <button class="quiz-option" data-correct="false" data-feedback="Sí es válida: 'kilo' es un único prefijo (10³) aplicado sobre metros.">3 km (kilómetros)</button>
+      </div>
+      <div class="quiz-feedback"></div>
+      <button class="quiz-retry">Volver a intentar</button>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 5. CONVERSIÓN ============ -->
+<section id="conversion">
+  <div class="wrap">
+    <div class="eyebrow">05 · El método de factores</div>
+    <h2 class="h">Conversión de unidades</h2>
+    <p class="lede">Convertir unidades se parece a cambiar de moneda. Si sabés que 1 dólar equivale a unos 520 colones, para pasar dólares a colones simplemente multiplicás por esa relación. Convertir unidades funciona igual: multiplicás por una fracción que en realidad vale 1 —porque arriba y abajo representan la misma cantidad, solo que en unidades distintas— elegida de forma que la unidad que no querés se cancele sola.</p>
+
+    <p>A esa fracción se le llama <b>factor de conversión</b>. Los pasos son siempre los mismos:</p>
+
+    <ol>
+      <li>Escribí la cantidad que querés convertir, con su unidad.</li>
+      <li>Identificá el factor de conversión que relaciona esa unidad con la unidad a la que querés llegar.</li>
+      <li>Acomodá el factor como fracción, con la unidad que querés eliminar en el lugar que la cancele (si la tenías arriba, va abajo en el factor, y viceversa).</li>
+      <li>Multiplicá. Las unidades se cancelan igual que los números en una fracción, y lo que sobrevive es tu respuesta.</li>
+    </ol>
+
+    <p>Cuando convertís entre unidades <em>métricas</em>, esto casi siempre se reduce a mover el punto decimal según el prefijo. El método de factores se vuelve indispensable cuando mezclás sistemas distintos, unidades de tiempo distintas (minutos y segundos, por ejemplo), o cuando la cantidad es derivada —como área, volumen o rapidez— porque ahí el factor puede necesitar elevarse a una potencia.</p>
+
+    <div class="example">
+      <h4>Unidades simples: kilómetros a metros</h4>
+      <p style="margin:.2em 0 10px">Convertir 3,2 km a metros, sabiendo que \(1\ \text{km} = 1000\ \text{m}\).</p>
+      <div class="eq">\[ 3{,}2\ \text{km} \times \frac{1000\ \text{m}}{1\ \text{km}} = 3200\ \text{m} \]</div>
+      <p style="margin:8px 0 0; font-size:.88rem; color:var(--ink-soft)">El "km" del numerador se cancela con el "km" del denominador del factor, y queda solo "m".</p>
+    </div>
+
+    <div class="quiz">
+      <div class="quiz-eyebrow">Comprobá lo que entendiste</div>
+      <div class="quiz-q">Estás convirtiendo una medición de 8 mm a metros. ¿Cuál de estos factores cancela correctamente los milímetros y deja la respuesta en metros?</div>
+      <div class="quiz-options">
+        <button class="quiz-option" data-correct="true" data-feedback="Correcto: al multiplicar \(8\ \text{mm} \times \dfrac{1\ \text{m}}{1000\ \text{mm}}\), el 'mm' del numerador se cancela con el 'mm' del denominador del factor, y queda solo 'm'.">\(\dfrac{1\ \text{m}}{1000\ \text{mm}}\)</button>
+        <button class="quiz-option" data-correct="false" data-feedback="Con ese factor el 'mm' no se cancela: al multiplicarlo por 8 mm quedarías con unidades de mm²/m, que no significan nada físicamente. El 'mm' que querés eliminar debe quedar en el denominador del factor.">\(\dfrac{1000\ \text{mm}}{1\ \text{m}}\)</button>
+        <button class="quiz-option" data-correct="false" data-feedback="Esa relación es incorrecta: 1 metro no equivale a 1000 metros por milímetro. La relación correcta es 1 m = 1000 mm.">\(\dfrac{1\ \text{mm}}{1000\ \text{m}}\)</button>
+        <button class="quiz-option" data-correct="false" data-feedback="Esa es la relación entre metros y centímetros (1 m = 100 cm), no entre metros y milímetros.">\(\dfrac{100\ \text{mm}}{1\ \text{m}}\)</button>
+      </div>
+      <div class="quiz-feedback"></div>
+      <button class="quiz-retry">Volver a intentar</button>
+    </div>
+
+    <div class="example">
+      <h4>Unidades mixtas: de km/h a m/s</h4>
+      <p style="margin:.2em 0 10px">Un ciclista mantiene 27 km/h. ¿A cuántos m/s equivale?</p>
+      <ul class="steps">
+        <li>Convertí los kilómetros a metros: \(1\ \text{km} = 1000\ \text{m}\).</li>
+        <li>Convertí las horas a segundos: \(1\ \text{h} = 3600\ \text{s}\).</li>
+        <li>Multiplicá por ambos factores, orientados para que se cancelen km y h:</li>
+      </ul>
+      <div class="eq">\[ 27\ \frac{\text{km}}{\text{h}} \times \frac{1000\ \text{m}}{1\ \text{km}} \times \frac{1\ \text{h}}{3600\ \text{s}} = 7{,}5\ \frac{\text{m}}{\text{s}} \]</div>
+    </div>
+
+    <div class="quiz">
+      <div class="quiz-eyebrow">Comprobá lo que entendiste</div>
+      <div class="quiz-q">Un carrito recorre 45 cm en 3 s sobre el riel. Calculá su rapidez media directamente en m/s.</div>
+      <div class="quiz-options">
+        <button class="quiz-option" data-correct="true" data-feedback="Correcto: primero calculás la rapidez en las unidades originales, \(45\ \text{cm} \div 3\ \text{s} = 15\ \text{cm/s}\), y luego convertís cm a m: \(15\ \dfrac{\text{cm}}{\text{s}} \times \dfrac{1\ \text{m}}{100\ \text{cm}} = 0{,}15\ \text{m/s}\).">0,15 m/s</button>
+        <button class="quiz-option" data-correct="false" data-feedback="Ese es el valor en cm/s (45 cm ÷ 3 s = 15 cm/s), pero todavía sin convertir a metros. Falta multiplicar por el factor (1 m / 100 cm).">15 m/s</button>
+        <button class="quiz-option" data-correct="false" data-feedback="Revisá la orientación del factor: si usás (100 cm / 1 m) en vez de (1 m / 100 cm), el 'cm' no se cancela correctamente.">0,015 m/s</button>
+        <button class="quiz-option" data-correct="false" data-feedback="Ese resultado tiene el punto decimal corrido. Verificá paso a paso: 45 cm ÷ 3 s = 15 cm/s, y 15 cm/s equivalen a 0,15 m/s, no a 1,5 m/s.">1,5 m/s</button>
+      </div>
+      <div class="quiz-feedback"></div>
+      <button class="quiz-retry">Volver a intentar</button>
+    </div>
+
+    <div class="example">
+      <h4>Unidades al cuadrado: de cm² a m²</h4>
+      <p style="margin:.2em 0 10px">La tapa de un cuaderno mide 450 cm². Convertí esa medida a metros cuadrados.</p>
+      <p style="margin:0 0 8px; font-size:.9rem">Como el área tiene unidades de longitud <em>al cuadrado</em>, el factor de conversión también hay que elevarlo al cuadrado — no alcanza con usar el factor lineal una sola vez.</p>
+      <div class="eq">\[ 450\ \text{cm}^2 \times \left(\frac{1\ \text{m}}{100\ \text{cm}}\right)^{2} = 450\ \text{cm}^2 \times \frac{1\ \text{m}^2}{10\,000\ \text{cm}^2} = 0{,}045\ \text{m}^2 \]</div>
+      <p style="margin:8px 0 0; font-size:.88rem; color:var(--ink-soft)">Esta misma lógica sirve para pasar de m² a mm², o para cualquier otra cantidad que involucre una unidad elevada a una potencia (como el volumen, que va al cubo).</p>
+    </div>
+
+    <div class="example">
+      <h4>Unidades derivadas de volumen y tiempo: de m³/min a L/s</h4>
+      <p style="margin:.2em 0 10px">Un grifo entrega agua a razón de 0,0018 m³/min. Expresá esa razón en L/s, sabiendo que \(1\ \text{m}^3 = 1000\ \text{L}\).</p>
+      <div class="eq">\[ 0{,}0018\ \frac{\text{m}^3}{\text{min}} \times \frac{1000\ \text{L}}{1\ \text{m}^3} \times \frac{1\ \text{min}}{60\ \text{s}} = 0{,}03\ \frac{\text{L}}{\text{s}} \]</div>
+    </div>
+
+    <div class="callout">
+      <div class="eyebrow">Por qué esto no es un detalle menor</div>
+      <p style="margin:0">En 1999 la NASA perdió una sonda llamada <em>Mars Climate Orbiter</em>, enviada a orbitar Marte, porque un equipo de ingenieros reportaba la fuerza de los propulsores en libras-segundo (unidades inglesas) y otro equipo esperaba recibir esos datos en newtons-segundo (unidades del SI). Nadie hizo la conversión a tiempo. La sonda terminó siguiendo una trayectoria completamente equivocada y se perdió. El costo: cientos de millones de dólares, por una conversión de unidades que simplemente no se hizo.</p>
+      <div class="video-embed">
+        <iframe src="https://www.youtube.com/embed/JW7yci0NUx0" title="El caso Mars Climate Orbiter" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen loading="lazy"></iframe>
+      </div>
+      <div class="video-caption">Video: qué pasó con el Mars Climate Orbiter</div>
+    </div>
+
+    <div class="quiz">
+      <div class="quiz-eyebrow">Comprobá lo que entendiste</div>
+      <div class="quiz-q">Para convertir 250 minutos a horas, ¿qué factor de conversión deberías usar?</div>
+      <div class="quiz-options">
+        <button class="quiz-option" data-correct="true" data-feedback="Correcto: al multiplicar \(250\ \text{min} \times \dfrac{1\ \text{h}}{60\ \text{min}}\), el 'min' del numerador se cancela con el 'min' del denominador del factor, y queda solo 'h'.">\(\dfrac{1\ \text{h}}{60\ \text{min}}\)</button>
+        <button class="quiz-option" data-correct="false" data-feedback="Si usás el factor así, el 'min' no se cancela — al multiplicarlo por 250 min terminarías con unidades de min²/h, que no significan nada físicamente. El 'min' que querés eliminar debe quedar en el denominador del factor.">\(\dfrac{60\ \text{min}}{1\ \text{h}}\)</button>
+        <button class="quiz-option" data-correct="false" data-feedback="Ese factor relaciona horas con segundos, no minutos con horas — no es el que corresponde a esta conversión.">\(\dfrac{1\ \text{h}}{3600\ \text{s}}\)</button>
+        <button class="quiz-option" data-correct="false" data-feedback="Ese factor relaciona segundos con minutos, y ni siquiera aparecen horas — no sirve para pasar de minutos a horas.">\(\dfrac{60\ \text{s}}{1\ \text{min}}\)</button>
+      </div>
+      <div class="quiz-feedback"></div>
+      <button class="quiz-retry">Volver a intentar</button>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 6. CIFRAS SIGNIFICATIVAS ============ -->
+<section id="cifras">
+  <div class="wrap">
+    <div class="eyebrow">06 · Qué tan bien conocés tu número</div>
+    <h2 class="h">Notación científica y cifras significativas</h2>
+    <p class="lede">Ninguna medición es perfectamente exacta. Si medís el largo de una mesa con una regla que solo tiene marcas cada centímetro, no podés honestamente decir que mide "152,347 cm" — esa supuesta precisión no existe en tu medición real, porque tu instrumento no te permite distinguir esos decimales. Las <b>cifras significativas</b> son la forma en que un número comunica, de forma implícita, qué tan confiable es: cuántos dígitos realmente conocés con certeza.</p>
+
+    <p>Esta es también la razón por la que en el laboratorio vas a repetir una misma medición varias veces y promediar los resultados, en vez de confiar en una sola lectura. Cada vez que medís a mano —por ejemplo, la longitud de tu propia mano, o el tiempo que tarda un carrito en recorrer el riel— hay pequeñas variaciones inevitables: dónde apoyás exactamente la cinta, el ángulo desde el que leés la escala, tu tiempo de reacción con el cronómetro. Esas variaciones son aleatorias: unas veces te hacen medir un poco de más, otras un poco de menos. Al promediar varias mediciones independientes, esos pequeños errores tienden a cancelarse entre sí, y el promedio queda más cerca del valor real que cualquier medición individual. Promediar no mejora la precisión del instrumento en sí —eso lo sigue limitando el propio instrumento—, pero sí reduce el efecto de tu propia variabilidad al medir.</p>
+
+    <p>La <b>notación científica</b> expresa cualquier cantidad como \(\text{cifras significativas} \times 10^{\text{exponente}}\), lo que la hace ideal para números extremadamente grandes o pequeños. La masa de la Tierra o el radio orbital de un electrón, por ejemplo, son mucho más manejables escritos como \(5{,}9736 \times 10^{24}\ \text{kg}\) o \(5{,}29 \times 10^{-11}\ \text{m}\) que con todos sus ceros de por medio.</p>
+
+    <div class="rules-grid">
+      <div class="rule-card"><div class="n">Regla 1</div><p style="margin:.3em 0 0; font-size:.9rem">Los ceros a la <b>izquierda</b> de un número nunca son significativos — solo indican dónde está el punto decimal. \(0{,}000378\) tiene 3 cifras significativas, no más.</p></div>
+      <div class="rule-card"><div class="n">Regla 2</div><p style="margin:.3em 0 0; font-size:.9rem">Los ceros a la <b>derecha</b>, cuando hay parte decimal, sí cuentan. \(4{,}560\) tiene 4 cifras significativas — ese último cero indica que el instrumento realmente distinguió esa precisión.</p></div>
+      <div class="rule-card"><div class="n">Regla 3</div><p style="margin:.3em 0 0; font-size:.9rem">Un entero como \(400\) es ambiguo: no sabés si esos ceros son datos medidos o solo "rellenan" el número. La notación científica resuelve la ambigüedad: \(4 \times 10^{2}\), \(4{,}0 \times 10^{2}\) y \(4{,}00 \times 10^{2}\) comunican precisiones distintas.</p></div>
+      <div class="rule-card"><div class="n">Regla 4</div><p style="margin:.3em 0 0; font-size:.9rem">En <b>multiplicación y división</b>, el resultado se reporta con el menor número de cifras significativas entre los factores que usaste.</p></div>
+      <div class="rule-card"><div class="n">Regla 5</div><p style="margin:.3em 0 0; font-size:.9rem">En <b>suma y resta</b>, el resultado se reporta con el mismo número de decimales que el término con menos decimales — no con menos cifras significativas.</p></div>
+      <div class="rule-card"><div class="n">Regla 6</div><p style="margin:.3em 0 0; font-size:.9rem">Un número entero exacto —como contar que hiciste 3 mediciones— se considera de precisión infinita: no limita las cifras significativas del resultado.</p></div>
+    </div>
+
+    <div class="callout" style="border-left-color:var(--bad)">
+      <div class="eyebrow" style="color:var(--bad)">Una advertencia que vale más que las seis reglas juntas</div>
+      <p style="margin:0"><b>Nunca inventés ceros.</b> Agregar un cero a la derecha de un número para que "parezca" tener más cifras significativas no aumenta la precisión de tu medición — la falsea. Si tu instrumento solo te permitió leer hasta \(12{,}4\) cm, escribí \(12{,}4\) cm; escribir \(12{,}40\) cm cuando en realidad no pudiste distinguir ese segundo decimal es reportar una precisión que jamás mediste. Las cifras significativas siempre deben reflejar lo que el instrumento realmente mostró, nunca lo que "conviene" para que el resultado se vea más preciso.</p>
+    </div>
+
+    <h3 style="margin-top:32px; font-size:1.1rem">Reglas de redondeo</h3>
+    <p>Al eliminar dígitos sobrantes para respetar las cifras significativas correctas:</p>
+    <ul>
+      <li>Si el primer dígito a eliminar es <b>menor que 5</b>, simplemente se descarta. \(58{,}472 \rightarrow 58{,}47\).</li>
+      <li>Si es <b>mayor que 5</b>, el último dígito que queda sube en uno. \(7{,}4589 \rightarrow 7{,}459\).</li>
+      <li>Si es <b>exactamente 5</b>, hay tres casos: si después del 5 hay algún dígito distinto de cero, se redondea hacia arriba; si el 5 es el último dígito y el número anterior es impar, también sube (para que quede par); si el número anterior ya es par, se deja igual. Esta regla evita que el redondeo siempre favorezca subir. Por ejemplo: \(88{,}350 \rightarrow 88{,}4\) (el 3 es impar, así que sube) pero \(156{,}850 \rightarrow 156{,}8\) (el 8 ya es par, se queda igual).</li>
+    </ul>
+
+    <p style="font-size:.9rem; color:var(--ink-soft)">Un detalle que conviene vigilar: a veces subir un dígito lo convierte en "10", y ese acarreo empuja el cambio al dígito anterior. Por ejemplo, al redondear \(2{,}997\) a 3 cifras significativas, el dígito a eliminar es 7 (mayor que 5), así que el 9 debería subir — pero 9 + 1 = 10, así que ese 10 "se acomoda" subiendo también el dígito anterior: \(2{,}997 \rightarrow 3{,}00\), no "2,9(10)". Vale la pena revisar el resultado completo, no solo el último dígito.</p>
+
+    <div class="example">
+      <h4>Aplicando ambas reglas juntas</h4>
+      <p style="margin:.2em 0 10px">¿Con cuántas cifras significativas se debe reportar el resultado de \(12{,}04 \times 3{,}8\)?</p>
+      <p style="margin:0 0 8px; font-size:.9rem">12,04 tiene 4 cifras significativas; 3,8 tiene solo 2. Como es una multiplicación, el resultado se reporta con el <b>menor</b> de los dos: 2 cifras significativas.</p>
+      <div class="eq">\[ 12{,}04 \times 3{,}8 = 45{,}752 \;\rightarrow\; 46 \]</div>
+    </div>
+
+    <div class="example">
+      <h4>Cálculos con varias operaciones combinadas</h4>
+      <p style="margin:.2em 0 10px">Cuando una expresión mezcla varias operaciones —por ejemplo, una multiplicación seguida de una suma—, se resuelve en el orden matemático normal (primero paréntesis y potencias, luego multiplicación y división, luego suma y resta), aplicando en <em>cada paso</em> la regla de cifras significativas que corresponda a esa operación, antes de seguir al siguiente paso.</p>
+      <p style="margin:0 0 8px; font-size:.9rem">Por ejemplo, para calcular \(4{,}2 \times 1{,}8 + 0{,}35\):</p>
+      <ul class="steps">
+        <li>Primero la multiplicación (se hace antes que la suma): \(4{,}2 \times 1{,}8 = 7{,}56\), que se redondea a 2 cifras significativas (la menor entre los dos factores): \(7{,}6\).</li>
+        <li>Ahora la suma, usando ese resultado ya redondeado: \(7{,}6 + 0{,}35 = 7{,}95\), que se redondea al menor número de decimales entre los dos términos (1 decimal, de 7,6): \(8{,}0\).</li>
+      </ul>
+      <div class="eq">\[ 4{,}2 \times 1{,}8 + 0{,}35 = 8{,}0 \]</div>
+      <p style="margin:8px 0 0; font-size:.88rem; color:var(--ink-soft)">La clave es no dejar el redondeo para el final: cada operación intermedia se redondea con su propia regla antes de usarse en el siguiente paso.</p>
+    </div>
+
+    <div class="quiz">
+      <div class="quiz-eyebrow">Comprobá lo que entendiste</div>
+      <div class="quiz-q">¿Cuántas cifras significativas tiene el número 0,04050?</div>
+      <div class="quiz-options">
+        <button class="quiz-option" data-correct="false" data-feedback="Contaste de menos: los ceros a la izquierda (0,0) en efecto no cuentan, pero olvidaste el cero que está entre el 4 y el 5, y el cero final después del decimal — ambos sí son significativos.">2</button>
+        <button class="quiz-option" data-correct="false" data-feedback="Cerca, pero falta uno: revisá si el último cero (después del 5) también cuenta según la regla de los ceros a la derecha con parte decimal.">3</button>
+        <button class="quiz-option" data-correct="true" data-feedback="Correcto: los ceros a la izquierda (0,0) no cuentan, pero el cero entre el 4 y el 5 sí (está entre dos dígitos distintos de cero), y el cero final también cuenta porque hay parte decimal. En total: 4, 0, 5, 0 → 4 cifras significativas.">4</button>
+        <button class="quiz-option" data-correct="false" data-feedback="Te pasaste por uno: revisá de nuevo cuáles ceros a la izquierda no cuentan — el '0,0' inicial nunca es significativo.">5</button>
+      </div>
+      <div class="quiz-feedback"></div>
+      <button class="quiz-retry">Volver a intentar</button>
+    </div>
+
+    <div class="quiz">
+      <div class="quiz-eyebrow">Regla 3 · números enteros ambiguos</div>
+      <div class="quiz-q">Un dato de laboratorio se reporta simplemente como <span class="mono">200 kg</span>, sin notación científica. ¿Cuántas cifras significativas tiene, tal como está escrito?</div>
+      <div class="quiz-options">
+        <button class="quiz-option" data-correct="true" data-feedback="Exacto: escrito así es ambiguo. Podría tener 1, 2 o 3 cifras significativas según lo que realmente se midió. Por eso conviene usar notación científica: 2 × 10² kg (1 cifra), 2,0 × 10² kg (2 cifras) o 2,00 × 10² kg (3 cifras), según la precisión real del instrumento.">Es imposible saberlo con certeza sin más contexto: los ceros podrían ser solo relleno o podrían ser significativos.</button>
+        <button class="quiz-option" data-correct="false" data-feedback="Esa sería la respuesta si el número se hubiera escrito como 2 × 10² kg. Pero escrito como '200 kg' a secas, no hay forma de saber si el instrumento distinguió esos ceros o si solo completan el número.">Siempre 1, porque solo el primer dígito distinto de cero cuenta.</button>
+        <button class="quiz-option" data-correct="false" data-feedback="3 cifras sería la lectura si supieras que ambos ceros fueron medidos con certeza, pero el número tal como está escrito no te da esa información — por eso es ambiguo.">Siempre 3, porque se escriben los tres dígitos.</button>
+        <button class="quiz-option" data-correct="false" data-feedback="No hay una respuesta fija: la cantidad de cifras significativas depende de si esos ceros representan precisión real, y el número '200 kg' escrito así no lo aclara.">Siempre 2, porque el último cero nunca cuenta pero el del medio sí.</button>
+      </div>
+      <div class="quiz-feedback"></div>
+      <button class="quiz-retry">Volver a intentar</button>
+    </div>
+
+    <div class="quiz">
+      <div class="quiz-eyebrow">Regla 4 · multiplicación y división</div>
+      <div class="quiz-q">Calculá \(5{,}2 \times 3{,}14159\) y reportalo con las cifras significativas correctas.</div>
+      <div class="quiz-options">
+        <button class="quiz-option" data-correct="true" data-feedback="Correcto: 5,2 tiene 2 cifras significativas (el factor con menos precisión), así que el resultado exacto de la calculadora, 16,33628..., se redondea a 2 cifras significativas: 16.">16</button>
+        <button class="quiz-option" data-correct="false" data-feedback="Ese resultado tiene 3 cifras significativas, pero 5,2 solo tiene 2 — el resultado no puede tener más precisión que el dato menos preciso que usaste.">16,3</button>
+        <button class="quiz-option" data-correct="false" data-feedback="Ese es el resultado exacto que da la calculadora, sin redondear según las cifras significativas de los datos originales.">16,336</button>
+        <button class="quiz-option" data-correct="false" data-feedback="Ese redondeo tiene 4 cifras significativas, muchas más de las que permite el factor menos preciso (5,2, con solo 2).">16,34</button>
+      </div>
+      <div class="quiz-feedback"></div>
+      <button class="quiz-retry">Volver a intentar</button>
+    </div>
+
+    <div class="quiz">
+      <div class="quiz-eyebrow">Regla 5 · suma y resta</div>
+      <div class="quiz-q">Sumá \(12{,}5 + 0{,}048 + 3{,}2\) y reportá el resultado con la precisión correcta.</div>
+      <div class="quiz-options">
+        <button class="quiz-option" data-correct="true" data-feedback="Correcto: en suma y resta se conserva el menor número de decimales entre los términos. Como 12,5 y 3,2 solo tienen 1 decimal, el resultado (15,748 sin redondear) se reporta con 1 decimal: 15,7.">15,7</button>
+        <button class="quiz-option" data-correct="false" data-feedback="Ese es el resultado exacto sin redondear, con 3 decimales — más precisión de la que en realidad tenés, porque 12,5 y 3,2 solo aportan 1 decimal cada uno.">15,748</button>
+        <button class="quiz-option" data-correct="false" data-feedback="2 decimales sería correcto solo si el término menos preciso tuviera 2 decimales, pero 12,5 y 3,2 tienen apenas 1.">15,75</button>
+        <button class="quiz-option" data-correct="false" data-feedback="Redondeaste de más: la regla pide igualar al término con menos decimales (1 decimal), no eliminar todos los decimales.">16</button>
+      </div>
+      <div class="quiz-feedback"></div>
+      <button class="quiz-retry">Volver a intentar</button>
+    </div>
+
+    <div class="quiz">
+      <div class="quiz-eyebrow">Regla 6 · números exactos</div>
+      <div class="quiz-q">En el laboratorio contaste exactamente 5 repeticiones de una medición de tiempo, y el promedio (sumar los 5 tiempos y dividir entre 5) te da 2,346 s. ¿Ese "5" limita las cifras significativas del resultado?</div>
+      <div class="quiz-options">
+        <button class="quiz-option" data-correct="true" data-feedback="Correcto: contar repeticiones (5) es un número exacto, de precisión infinita — no proviene de una medición con un instrumento. No limita las cifras significativas del promedio; esas las determina el instrumento con el que mediste cada tiempo.">No, porque contar 5 repeticiones es un número exacto, no una medición con instrumento, y no limita las cifras significativas.</button>
+        <button class="quiz-option" data-correct="false" data-feedback="El 5 no proviene de medir nada con un instrumento: es un conteo exacto de cuántas veces repetiste el experimento, así que no tiene una cantidad limitada de cifras significativas.">Sí, porque 5 tiene solo 1 cifra significativa, y el resultado también debería tener 1.</button>
+        <button class="quiz-option" data-correct="false" data-feedback="Hay una excepción importante: cuando el número es un conteo exacto (como repeticiones de un experimento) y no una medición, se considera de precisión infinita.">Sí, porque en toda división el divisor siempre limita las cifras significativas del resultado, sin excepción.</button>
+        <button class="quiz-option" data-correct="false" data-feedback="Sí se puede saber: la clave es si el número proviene de contar (exacto) o de medir con un instrumento (limitado). Contar repeticiones siempre es exacto.">No se puede saber sin más información sobre el instrumento.</button>
+      </div>
+      <div class="quiz-feedback"></div>
+      <button class="quiz-retry">Volver a intentar</button>
+    </div>
+
+    <div class="quiz">
+      <div class="quiz-eyebrow">Redondeo · dígito exactamente 5</div>
+      <div class="quiz-q">Redondeá \(156{,}850\) a una cifra decimal.</div>
+      <div class="quiz-options">
+        <button class="quiz-option" data-correct="true" data-feedback="Correcto: el dígito a eliminar es exactamente 5, sin nada distinto de cero después, y el dígito anterior (8) ya es par — según la regla, en ese caso se deja igual.">156,8</button>
+        <button class="quiz-option" data-correct="false" data-feedback="Ese resultado sería correcto si el dígito anterior al 5 fuera impar. Como el 8 ya es par, la regla dice que se deja igual, no que suba.">156,9</button>
+        <button class="quiz-option" data-correct="false" data-feedback="Se pidió redondear a una cifra decimal, y esa respuesta conserva dos — hace falta eliminar un dígito más.">156,85</button>
+        <button class="quiz-option" data-correct="false" data-feedback="Redondeaste de más: se pidió una cifra decimal, no cero decimales.">157</button>
+      </div>
+      <div class="quiz-feedback"></div>
+      <button class="quiz-retry">Volver a intentar</button>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <h3>Fuentes y créditos</h3>
+    <p style="max-width:70ch">Esta guía fue preparada como material introductorio para el <b>Laboratorio de Física General I</b> del Tecnológico de Costa Rica. El contenido conceptual de las secciones "Qué estudia la física", "Órdenes de magnitud" y "Unidades del SI" está adaptado y reescrito a partir de <b>OpenStax, <em>Física universitaria volumen 1</em></b>, obra distribuida bajo licencia Creative Commons Atribución 4.0 (CC BY 4.0):</p>
+    <ul style="font-size:.85rem">
+      <li><a href="https://openstax.org/books/física-universitaria-volumen-1/pages/1-1-el-alcance-y-la-escala-de-la-fisica" target="_blank" rel="noopener">1.1 El alcance y la escala de la física — OpenStax</a></li>
+      <li><a href="https://openstax.org/books/física-universitaria-volumen-1/pages/1-2-unidades-y-estandares" target="_blank" rel="noopener">1.2 Unidades y estándares — OpenStax</a></li>
+      <li><a href="https://openstax.org/books/física-universitaria-volumen-1/pages/1-3-conversion-de-unidades" target="_blank" rel="noopener">1.3 Conversión de unidades — OpenStax</a></li>
+    </ul>
+    <p style="max-width:70ch">Las secciones de notación científica y cifras significativas se basan en el material "Mediciones" de la Escuela de Física del Tecnológico de Costa Rica.</p>
+    <div class="credit-block">
+      <p style="margin:0; font-size:.8rem">Guía preparada por la profesora <b>Evar Elena Sevilla Quesada</b>, con fines educativos, para el grupo del Laboratorio de Física General I.</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // ---------- Render de fórmulas matemáticas (KaTeX) ----------
+  document.addEventListener("DOMContentLoaded", function(){
+    if(window.renderMathInElement){
+      renderMathInElement(document.body, {throwOnError:false});
+    }
+  });
+
+  // ---------- Explorador de escalas ----------
+  const DATA = {
+    length: {
+      unit: "m",
+      items: [
+        {exp:-15, icon:"⚛️", label:"Diámetro de un protón", desc:"El punto de partida de todo lo que llamamos materia."},
+        {exp:-14, icon:"🔬", label:"Núcleo atómico grande", desc:"Diez veces más ancho que un protón individual."},
+        {exp:-10, icon:"💠", label:"Átomo de hidrógeno", desc:"El átomo más simple, aún miles de veces más grande que su núcleo."},
+        {exp:-7,  icon:"🦠", label:"Virus típico", desc:"Demasiado pequeño para el ojo humano; visible solo con microscopios especializados."},
+        {exp:-3,  icon:"💅", label:"Grosor de una uña", desc:"El primer punto de esta escala perceptible a simple vista."},
+        {exp:0,   icon:"🧒", label:"Estatura de un niño pequeño", desc:"El metro: la escala en la que vivimos todos los días."},
+        {exp:2,   icon:"⚽", label:"Largo de una cancha de fútbol", desc:"Cien metros — la escala del deporte y la construcción."},
+        {exp:7,   icon:"🌍", label:"Diámetro de la Tierra", desc:"Unos 12 700 km de un lado a otro del planeta."},
+        {exp:9,   icon:"☀️", label:"Diámetro del Sol", desc:"Más de cien Tierras alineadas cabrían de un extremo a otro."},
+        {exp:13,  icon:"🪐", label:"Diámetro del sistema solar", desc:"Desde el Sol hasta más allá de la órbita de los planetas exteriores."},
+        {exp:16,  icon:"✨", label:"Un año luz", desc:"La distancia que recorre la luz en un año completo."},
+        {exp:21,  icon:"🌌", label:"Diámetro de la Vía Láctea", desc:"Nuestra propia galaxia, de punta a punta."},
+        {exp:26,  icon:"🌠", label:"Borde del universo observable", desc:"El límite de lo que, en principio, podemos llegar a ver."},
+      ]
+    },
+    mass: {
+      unit: "kg",
+      items: [
+        {exp:-30, icon:"⚡", label:"Masa del electrón", desc:"Una de las partículas más livianas que existen."},
+        {exp:-27, icon:"⚛️", label:"Masa del protón", desc:"Casi 2000 veces más pesado que un electrón."},
+        {exp:-15, icon:"🦠", label:"Masa de una bacteria", desc:"Invisible a simple vista, pero enormemente pesada frente a un protón."},
+        {exp:-5,  icon:"🦟", label:"Masa de un mosquito", desc:"Ya en el rango de lo que se puede pesar con instrumentos de laboratorio."},
+        {exp:-2,  icon:"🐦", label:"Masa de un colibrí", desc:"Unos pocos gramos: el ave más liviana que conocemos de cerca."},
+        {exp:0,   icon:"💧", label:"Masa de un litro de agua", desc:"El kilogramo, definido hoy a partir de la constante de Planck."},
+        {exp:2,   icon:"🧍", label:"Masa de una persona adulta", desc:"El rango humano cotidiano."},
+        {exp:19,  icon:"🌬️", label:"Masa de la atmósfera terrestre", desc:"Todo el aire que rodea el planeta, pesado en conjunto."},
+        {exp:22,  icon:"🌙", label:"Masa de la Luna", desc:"Suficiente gravedad para mover las mareas de todo un océano."},
+        {exp:25,  icon:"🌍", label:"Masa de la Tierra", desc:"El planeta entero, roca, agua y núcleo incluidos."},
+        {exp:30,  icon:"☀️", label:"Masa del Sol", desc:"Más del 99% de toda la masa del sistema solar junta."},
+        {exp:53,  icon:"🌌", label:"Límite superior estimado del universo", desc:"Una cota, no una medida exacta: la física trabaja también con estimaciones."},
+      ]
+    },
+    time: {
+      unit: "s",
+      items: [
+        {exp:-22, icon:"💥", label:"Vida media de un núcleo muy inestable", desc:"Algunos núcleos se desintegran casi apenas se forman."},
+        {exp:-17, icon:"💻", label:"Una operación de coma flotante", desc:"Lo que tarda una supercomputadora en hacer un solo cálculo."},
+        {exp:-15, icon:"🔆", label:"Un ciclo de luz visible", desc:"El tiempo de una sola oscilación de una onda de luz."},
+        {exp:-13, icon:"🔩", label:"Vibración atómica en un sólido", desc:"Los átomos de cualquier material sólido vibran a este ritmo."},
+        {exp:0,   icon:"❤️", label:"Un latido del corazón", desc:"El segundo, la unidad de tiempo con la que convivimos a diario."},
+        {exp:5,   icon:"☀️", label:"Un día", desc:"Unas 86 400 veces la duración de un latido."},
+        {exp:7,   icon:"📅", label:"Un año", desc:"El tiempo que tarda la Tierra en una vuelta alrededor del Sol."},
+        {exp:9,   icon:"🎂", label:"Una vida humana", desc:"Del orden de unos 2000 millones de segundos."},
+        {exp:11,  icon:"📜", label:"Historia humana registrada", desc:"Todo lo que la humanidad ha escrito y documentado de sí misma."},
+        {exp:17,  icon:"🪨", label:"Edad estimada de la Tierra", desc:"Unos 4500 millones de años, calculados por datación radiométrica."},
+        {exp:18,  icon:"🌌", label:"Edad estimada del universo", desc:"Casi diez veces la edad de la Tierra."},
+      ]
+    }
+  };
+
+  let currentTab = "length";
+  const slider = document.getElementById("scaleSlider");
+  const iconEl = document.getElementById("scaleIcon");
+  const expEl = document.getElementById("scaleExp");
+  const labelEl = document.getElementById("scaleLabel");
+  const descEl = document.getElementById("scaleDesc");
+  const rulerMin = document.getElementById("rulerMin");
+  const rulerMax = document.getElementById("rulerMax");
+
+  function toSuperscript(n){
+    const map = {"-":"⁻","0":"⁰","1":"¹","2":"²","3":"³","4":"⁴","5":"⁵","6":"⁶","7":"⁷","8":"⁸","9":"⁹"};
+    return String(n).split("").map(c=>map[c]||c).join("");
+  }
+
+  function renderScale(){
+    const items = DATA[currentTab].items;
+    const unit = DATA[currentTab].unit;
+    slider.max = items.length - 1;
+    if (parseInt(slider.value) > items.length - 1) slider.value = 0;
+    const idx = parseInt(slider.value);
+    const item = items[idx];
+    iconEl.textContent = item.icon;
+    expEl.innerHTML = `10<sup>${item.exp}</sup> ${unit}`;
+    labelEl.textContent = item.label;
+    descEl.textContent = item.desc;
+    rulerMin.textContent = `10${toSuperscript(items[0].exp)}`;
+    rulerMax.textContent = `10${toSuperscript(items[items.length-1].exp)}`;
+  }
+
+  document.getElementById("tabs").addEventListener("click", (e)=>{
+    const btn = e.target.closest(".tab-btn");
+    if(!btn) return;
+    document.querySelectorAll(".tab-btn").forEach(b=>b.classList.remove("active"));
+    btn.classList.add("active");
+    currentTab = btn.dataset.tab;
+    slider.value = 0;
+    renderScale();
+  });
+  slider.addEventListener("input", renderScale);
+  renderScale();
+
+  // ---------- Calculadora de orden de magnitud ----------
+  const omInput = document.getElementById("omInput");
+  const omResult = document.getElementById("omResult");
+  omInput.addEventListener("input", ()=>{
+    const raw = omInput.value.trim().replace(",", ".");
+    if(raw === ""){ omResult.textContent = ""; return; }
+    const num = parseFloat(raw);
+    if(isNaN(num) || num === 0){ omResult.textContent = "Escribí un número distinto de cero."; return; }
+    const abs = Math.abs(num);
+    const exact = Math.log10(abs);
+    const order = Math.round(exact);
+    omResult.innerHTML = `Orden de magnitud: 10${toSuperscript(order)}  <span style="color:#6b7a72; font-weight:400;">(log₁₀ ≈ ${exact.toFixed(3)})</span>`;
+  });
+
+  // ---------- Quizzes ----------
+  document.querySelectorAll(".quiz").forEach(quiz=>{
+    const options = quiz.querySelectorAll(".quiz-option");
+    const feedback = quiz.querySelector(".quiz-feedback");
+    const retry = quiz.querySelector(".quiz-retry");
+
+    function reset(){
+      options.forEach(o=>{
+        o.disabled = false;
+        o.classList.remove("correct","incorrect");
+      });
+      feedback.classList.remove("show","ok","bad");
+      feedback.innerHTML = "";
+      retry.classList.remove("show");
+    }
+
+    options.forEach(opt=>{
+      opt.addEventListener("click", ()=>{
+        const isCorrect = opt.dataset.correct === "true";
+        options.forEach(o=>{ o.disabled = true; });
+        opt.classList.add(isCorrect ? "correct" : "incorrect");
+        if(!isCorrect){
+          const correctOpt = quiz.querySelector('.quiz-option[data-correct="true"]');
+          if(correctOpt) correctOpt.classList.add("correct");
+        }
+        feedback.innerHTML = opt.dataset.feedback;
+        feedback.classList.add("show", isCorrect ? "ok" : "bad");
+        retry.classList.add("show");
+        if(window.renderMathInElement){
+          renderMathInElement(feedback, {throwOnError:false});
+        }
+      });
+    });
+
+    retry.addEventListener("click", reset);
+  });
+</script>
+
+</body>
+</html>
