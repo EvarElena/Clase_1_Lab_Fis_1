@@ -186,22 +186,6 @@
 
   .explorer-hint{margin-top:16px; font-size:.8rem; color:#9aa6a0; font-family:"IBM Plex Mono";}
 
-  /* ============ CALCULADORA DE ORDEN DE MAGNITUD ============ */
-  .calc-box{
-    display:flex; gap:14px; align-items:center; flex-wrap:wrap;
-    background:var(--card); border:1px dashed var(--brass); border-radius:var(--radius);
-    padding:18px 20px; margin-top:18px;
-  }
-  .calc-box label{font-family:"IBM Plex Mono"; font-size:.78rem; color:var(--ink-soft); font-weight:600;}
-  .calc-box input[type=text]{
-    font-family:"IBM Plex Mono"; font-size:1rem; padding:8px 10px;
-    border:1px solid var(--line); border-radius:6px; width:170px; background:#fff; color:var(--ink);
-  }
-  .calc-result{
-    font-family:"IBM Plex Mono"; font-size:.95rem; color:var(--good); font-weight:600;
-    min-height:1.4em;
-  }
-
   /* TABLES */
   table{
     width:100%; border-collapse:collapse; margin:18px 0 6px;
@@ -334,6 +318,7 @@
       <a href="#prefijos">Prefijos</a>
       <a href="#conversion">Conversión</a>
       <a href="#cifras">Cifras significativas</a>
+      <a href="#consejos">Consejos para el laboratorio</a>
     </div>
   </div>
 </nav>
@@ -360,9 +345,14 @@
 
     <p>Pensá en dos situaciones que parecen no tener nada en común: una manzana que cae de un árbol, y una galaxia entera girando sobre sí misma a millones de años luz de distancia. Ambas se explican con la misma ley: la gravedad. Eso es lo que hace útil a la física — fenómenos que a simple vista son completamente distintos terminan estando gobernados por las mismas reglas.</p>
 
-    <p>Por eso la meta de la física no es memorizar datos sueltos, sino encontrar la menor cantidad posible de principios generales que expliquen la mayor cantidad posible de fenómenos. Un ejemplo cotidiano: una papa frita, la batería de un carro y el resorte de un reloj no tienen nada en común a simple vista. Pero los tres almacenan y liberan energía, y los tres obedecen la misma ley de conservación de la energía (que dice, en pocas palabras, que la energía no se crea ni se destruye, solo cambia de forma). Entender esa única ley evita tener que aprender un caso distinto para cada objeto.</p>
+    <div class="callout">
+      <div class="eyebrow">Una forma de resumir el objetivo de la física</div>
+      <p style="margin:0">No hay una única frase que capture "para qué sirve" la física —es una pregunta que la propia filosofía de la ciencia sigue discutiendo—, pero una síntesis razonable, y la que conecta directamente con este capítulo, es esta: <b>encontrar el menor número posible de leyes generales que expliquen la mayor cantidad posible de fenómenos naturales, y poner esas leyes a prueba mediante mediciones</b>, en vez de aceptarlas solo porque parecen razonables. Vale la pena que la cuestiones o la reformules con tus propias palabras. Lo que sí es concreto es cómo se traduce en este curso: el objetivo general del Laboratorio de Física General I es que, al terminar el semestre, hayas <b>verificado experimentalmente, con tus propios datos, varias leyes de la física dentro de la mecánica clásica</b> —la rama que estudia el movimiento de los objetos y las fuerzas que lo producen.</p>
+    </div>
 
-    <p>Y acá está la conexión con el laboratorio: si las mismas leyes rigen todas las escalas, la única forma de comprobar si una ley realmente describe la realidad es <em>medir con cuidado</em> y comparar lo que predice la teoría con lo que se observa. Medir, registrar y calcular con las unidades correctas no es un trámite del curso — es, literalmente, el método con el que la física se corrige a sí misma cuando se equivoca.</p>
+    <p>Un ejemplo cotidiano de cómo una sola ley explica cosas aparentemente distintas: una papa frita, la batería de un carro y el resorte de un reloj no tienen nada en común a simple vista. Pero los tres almacenan y liberan energía, y los tres obedecen la misma ley de conservación de la energía (que dice, en pocas palabras, que la energía no se crea ni se destruye, solo cambia de forma). Entender esa única ley evita tener que aprender un caso distinto para cada objeto.</p>
+
+    <p>Y acá está la conexión directa con lo que vas a hacer en el laboratorio: si las mismas leyes rigen todas las escalas, la única forma de comprobar si una ley realmente describe la realidad es <em>medir con cuidado</em> y comparar lo que predice la teoría con lo que se observa. Por eso una de tus primeras actividades del curso es recolectar datos del movimiento de un carrito sobre un riel de baja fricción —usando fotoceldas conectadas a un cronómetro electrónico— para después comprobar, con esos datos, si ese movimiento sigue realmente las ecuaciones del MRUA (movimiento rectilíneo uniformemente acelerado). Medir, registrar y calcular con las unidades correctas no es un trámite del curso — es, literalmente, el método con el que la física se corrige a sí misma cuando se equivoca.</p>
 
     <div class="callout">
       <div class="eyebrow">Por qué importan las unidades y las escalas</div>
@@ -372,19 +362,19 @@
     <h3 style="margin-top:34px; font-size:1.15rem;">Modelo, teoría y ley: tres palabras que no son sinónimos</h3>
     <p>En una conversación cotidiana usamos estas tres palabras casi de forma intercambiable. En ciencia, cada una significa algo distinto — y confundirlas lleva a malentendidos comunes.</p>
 
-    <p>Decir "es solo una teoría" en el lenguaje diario suena a "es solo una opinión sin comprobar". En ciencia significa lo contrario: una <b>teoría</b> es una explicación que ya fue puesta a prueba muchísimas veces, por distintos grupos de científicos, en distintos lugares del mundo, sin que ningún experimento la haya logrado refutar todavía. No es una idea provisional: es de las afirmaciones más confiables que existen dentro de la ciencia.</p>
+    <p>Decir "es solo una teoría" en el lenguaje diario suena a "es solo una opinión sin comprobar". En ciencia significa lo contrario: una <b>teoría</b> es una explicación que ya fue puesta a prueba muchísimas veces, por distintos grupos de personas científicas, en distintos lugares del mundo, sin que ningún experimento la haya logrado refutar todavía. No es una idea provisional: es de las afirmaciones más confiables que existen dentro de la ciencia.</p>
 
     <p>Una <b>ley</b> es, en cierto sentido, una teoría particularmente bien establecida y tan general que puede resumirse en una fórmula matemática corta. Un ejemplo que vas a usar todo el semestre es la segunda ley de Newton, que se escribe \(F = ma\) y relaciona la fuerza que se aplica sobre un objeto (\(F\)), su masa (\(m\)) y la aceleración que produce (\(a\)).</p>
 
     <p>Un <b>modelo</b> es distinto: es una versión simplificada de algo demasiado complicado, demasiado pequeño o demasiado lejano para observarlo directamente. No pretende ser exacto en cada detalle — solo busca ser útil. El ejemplo clásico es imaginar un átomo como un sistema solar en miniatura, con electrones "orbitando" alrededor de un núcleo, igual que los planetas orbitan al Sol. Esa imagen no es realmente cómo se ve un átomo por dentro (los electrones no giran en órbitas como pequeños planetas), pero durante décadas fue suficiente para predecir correctamente cómo los átomos emiten luz. Un modelo puede estar "equivocado" en algunos detalles y seguir siendo enormemente útil.</p>
 
-    <p>No hace falta llegar hasta el átomo para encontrar un modelo — vas a tener uno en tus propias manos en el laboratorio. Pensá en cualquier objeto moviéndose en la vida cotidiana: una pelota rodando por el pasto, un carro avanzando por una calle destapada. Ahí actúan al mismo tiempo la fricción, la resistencia del aire, las irregularidades de la superficie y otras fuerzas pequeñas, difíciles de aislar o de medir por separado — esa es la situación "real" y complicada. Cuando trabajás con un <b>carrito</b> sobre un <b>riel</b> casi sin fricción, estás construyendo una versión simplificada de esa misma situación: un sistema donde se elimina (o se reduce al mínimo) la mayoría de esas complicaciones, específicamente para poder estudiar cómo se relacionan el <b>tiempo</b>, el <b>desplazamiento</b>, la <b>velocidad</b> y la <b>aceleración</b> de un objeto en movimiento, sin que otras fuerzas oculten esa relación. No es "hacer trampa" ni simplificar de más: es exactamente la misma estrategia de toda la física — entender primero lo esencial en una situación controlada, y recién después ir agregando la complejidad real (fricción, superficies irregulares, ángulos) sobre esa base ya comprendida.</p>
+    <p>No hace falta llegar hasta el átomo para encontrar un modelo — vas a tener uno en tus propias manos en el laboratorio. Pensá en cualquier objeto moviéndose en la vida cotidiana: una pelota rodando por el pasto, un carro avanzando por una calle destapada. Ahí actúan al mismo tiempo la fricción, la resistencia del aire, las irregularidades de la superficie y otras fuerzas pequeñas, difíciles de aislar o de medir por separado — esa es la situación "real" y complicada. Cuando trabajás con un <b>carrito</b> sobre un <b>riel de baja fricción</b>, midiendo con fotoceldas conectadas a un cronómetro electrónico, estás construyendo una versión simplificada de esa misma situación: un sistema donde se reduce al mínimo la mayoría de esas complicaciones, específicamente para poder estudiar cómo se relacionan el <b>tiempo</b>, el <b>desplazamiento</b>, la <b>velocidad</b> y la <b>aceleración</b> de un objeto en movimiento, sin que otras fuerzas oculten esa relación. No es "hacer trampa" ni simplificar de más: es exactamente la misma estrategia de toda la física — entender primero lo esencial en una situación controlada, y recién después ir agregando la complejidad real (fricción, superficies irregulares, ángulos) sobre esa base ya comprendida.</p>
 
     <p>Lo que conecta a las tres ideas —modelo, teoría y ley— es que ninguna se acepta porque "suena razonable" o porque alguien con autoridad la propuso: se aceptan porque resisten la comprobación experimental, y se corrigen o se abandonan en el momento en que un experimento bien hecho las contradice. Ese carrito sobre el riel, midiendo una y otra vez, es esa comprobación en acción.</p>
 
     <div class="quiz">
       <div class="quiz-eyebrow">Comprobá lo que entendiste</div>
-      <div class="quiz-q">Armás un carrito sobre un riel casi sin fricción para estudiar cómo se relacionan el tiempo, el desplazamiento, la velocidad y la aceleración de un objeto en movimiento. ¿Por qué se dice que ese sistema (carrito + riel) es un <b>modelo</b>, y no simplemente la situación real de cualquier objeto moviéndose —como una pelota rodando por el pasto o un carro por una calle destapada?</div>
+      <div class="quiz-q">Armás un carrito sobre un riel de baja fricción para estudiar cómo se relacionan el tiempo, el desplazamiento, la velocidad y la aceleración de un objeto en movimiento. ¿Por qué se dice que ese sistema (carrito + riel) es un <b>modelo</b>, y no simplemente la situación real de cualquier objeto moviéndose —como una pelota rodando por el pasto o un carro por una calle destapada?</div>
       <div class="quiz-options">
         <button class="quiz-option" data-correct="false" data-feedback="El carrito y el riel sí son objetos físicos reales, con los que vas a medir de verdad — la idea de 'modelo' no es que sea imaginario, sino que simplifica una situación real.">Porque el carrito y el riel no son objetos reales: son solo un dibujo imaginario.</button>
         <button class="quiz-option" data-correct="true" data-feedback="Exacto: a diferencia de una pelota rodando por el pasto o un carro por una calle destapada —donde actúan fricción, aire e irregularidades imposibles de aislar—, el riel elimina la mayoría de esas fuerzas para que puedas estudiar solamente la relación entre tiempo, desplazamiento, velocidad y aceleración.">Porque, a diferencia de un objeto moviéndose en la vida cotidiana —con fricción, aire, superficie irregular—, el riel elimina la mayoría de esas fuerzas para que puedas aislar y medir la relación entre tiempo, desplazamiento, velocidad y aceleración.</button>
@@ -402,18 +392,18 @@
   <div class="wrap">
     <div class="eyebrow">02 · De protones a galaxias</div>
     <h2 class="h">Órdenes de magnitud: cómo hablar de tamaños extremos</h2>
-    <p class="lede">La física describe fenómenos que van desde el interior de un protón —mucho más pequeño que un átomo— hasta el universo observable entero. Ningún ser humano tiene una intuición natural para comparar cosas tan distintas: nuestro cerebro está calibrado para el mundo de tamaño humano, el de los centímetros y los metros. Por eso los científicos usan una herramienta llamada <b>orden de magnitud</b>.</p>
+    <p class="lede">La física describe fenómenos que van desde el interior de un protón —mucho más pequeño que un átomo— hasta el universo observable entero. Ningún ser humano tiene una intuición natural para comparar cosas tan distintas: nuestro cerebro está calibrado para el mundo de tamaño humano, el de los centímetros y los metros. Por eso las personas científicas usan una herramienta llamada <b>orden de magnitud</b>.</p>
 
     <p>Antes de definirlo, un repaso rápido de algo que quizás ya viste en matemáticas: una <b>potencia de 10</b> es simplemente 10 multiplicado por sí mismo varias veces. \(10^{2}\) significa \(10 \times 10 = 100\). \(10^{3}\) significa \(10 \times 10 \times 10 = 1000\). Los exponentes negativos representan fracciones: \(10^{-2} = \dfrac{1}{100} = 0{,}01\). Cuantas más potencias de 10 de diferencia hay entre dos números, más distintos son en tamaño — y en física esa diferencia puede ser de decenas de potencias.</p>
 
     <p>El <b>orden de magnitud</b> de un número es, entonces, la potencia de 10 más cercana a ese número: una forma de responder aproximadamente "¿qué tan grande es esto?" sin preocuparse por los decimales exactos. Por ejemplo, \(450\) y \(250\) son números distintos, pero ambos están "cerca" de \(10^{2}\) — esa cercanía a una misma potencia de 10 es justamente lo que el orden de magnitud captura.</p>
 
-    <h3 style="margin-top:34px; font-size:1.15rem;">La notación "E" de la calculadora y de Excel</h3>
-    <p>En el laboratorio vas a procesar casi todos tus datos en una hoja de cálculo como Excel o Google Sheets, y ahí la notación científica se escribe distinto. En lugar de \(4{,}5 \times 10^{3}\), un programa de este tipo (o tu propia calculadora científica) muestra <span class="mono">4.5E+03</span>. La letra <b>E</b> reemplaza al "× 10 elevado a", y significa exactamente lo mismo — solo cambia la forma de escribirlo en pantalla.</p>
+    <h3 style="margin-top:34px; font-size:1.15rem;">La notación "E" de las hojas de cálculo</h3>
+    <p>En el laboratorio vas a procesar casi todos tus datos en una hoja de cálculo —Excel, principalmente, y a veces Google Sheets—, y ahí la notación científica se escribe distinto. En lugar de \(4{,}5 \times 10^{3}\), Excel muestra <span class="mono">4.5E+03</span>. La letra <b>E</b> reemplaza al "× 10 elevado a", y significa exactamente lo mismo — solo cambia la forma de escribirlo en pantalla.</p>
 
     <table>
       <caption>Misma cantidad, dos formas de escribirla</caption>
-      <thead><tr><th class="mono">Notación científica</th><th class="mono">Notación "E" (Excel / calculadora)</th><th>Valor o ejemplo</th></tr></thead>
+      <thead><tr><th class="mono">Notación científica</th><th class="mono">Notación "E" (Excel)</th><th>Valor o ejemplo</th></tr></thead>
       <tbody>
         <tr><td>\(4{,}5 \times 10^{3}\)</td><td class="mono">4.5E+03</td><td>4500</td></tr>
         <tr><td>\(2{,}3 \times 10^{-5}\)</td><td class="mono">2.3E-05</td><td>0,000023</td></tr>
@@ -423,12 +413,6 @@
     </table>
 
     <p style="margin-top:14px">Para escribir un número así directamente en una celda de Excel, se teclea del mismo modo: por ejemplo, <span class="mono">1.5E-3</span> en vez de \(1{,}5 \times 10^{-3}\). Vale la pena reconocer ambas formas de memoria, porque tus propios datos de laboratorio —tiempos muy cortos medidos con un sensor, distancias pequeñas, rapideces— muchas veces te van a aparecer en pantalla exactamente así.</p>
-
-    <div class="calc-box">
-      <label for="omInput">Probá con tu propio número (funciona con notación "E", igual que en Excel):</label>
-      <input type="text" id="omInput" placeholder="ej. 640 o 3.2E-5" inputmode="decimal">
-      <span class="calc-result" id="omResult"></span>
-    </div>
 
     <p style="margin-top:26px">Explorá abajo el rango completo que cubre la física, desde el interior de un protón hasta el borde del universo observable. Cambiá de pestaña para ver longitud, masa o tiempo, y movés el control para saltar de escala en escala.</p>
 
@@ -670,7 +654,7 @@
 
     <div class="callout">
       <div class="eyebrow">Por qué esto no es un detalle menor</div>
-      <p style="margin:0">En 1999 la NASA perdió una sonda llamada <em>Mars Climate Orbiter</em>, enviada a orbitar Marte, porque un equipo de ingenieros reportaba la fuerza de los propulsores en libras-segundo (unidades inglesas) y otro equipo esperaba recibir esos datos en newtons-segundo (unidades del SI). Nadie hizo la conversión a tiempo. La sonda terminó siguiendo una trayectoria completamente equivocada y se perdió. El costo: cientos de millones de dólares, por una conversión de unidades que simplemente no se hizo.</p>
+      <p style="margin:0">En 1999 la NASA perdió una sonda llamada <em>Mars Climate Orbiter</em>, enviada a orbitar Marte, porque un equipo de personas ingenieras reportaba la fuerza de los propulsores en libras-segundo (unidades inglesas) y otro equipo esperaba recibir esos datos en newtons-segundo (unidades del SI). Nadie hizo la conversión a tiempo. La sonda terminó siguiendo una trayectoria completamente equivocada y se perdió. El costo: cientos de millones de dólares, por una conversión de unidades que simplemente no se hizo.</p>
       <div class="video-embed">
         <iframe src="https://www.youtube.com/embed/JW7yci0NUx0" title="El caso Mars Climate Orbiter" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen loading="lazy"></iframe>
       </div>
@@ -699,8 +683,6 @@
     <h2 class="h">Notación científica y cifras significativas</h2>
     <p class="lede">Ninguna medición es perfectamente exacta. Si medís el largo de una mesa con una regla que solo tiene marcas cada centímetro, no podés honestamente decir que mide "152,347 cm" — esa supuesta precisión no existe en tu medición real, porque tu instrumento no te permite distinguir esos decimales. Las <b>cifras significativas</b> son la forma en que un número comunica, de forma implícita, qué tan confiable es: cuántos dígitos realmente conocés con certeza.</p>
 
-    <p>Esta es también la razón por la que en el laboratorio vas a repetir una misma medición varias veces y promediar los resultados, en vez de confiar en una sola lectura. Cada vez que medís a mano —por ejemplo, la longitud de tu propia mano, o el tiempo que tarda un carrito en recorrer el riel— hay pequeñas variaciones inevitables: dónde apoyás exactamente la cinta, el ángulo desde el que leés la escala, tu tiempo de reacción con el cronómetro. Esas variaciones son aleatorias: unas veces te hacen medir un poco de más, otras un poco de menos. Al promediar varias mediciones independientes, esos pequeños errores tienden a cancelarse entre sí, y el promedio queda más cerca del valor real que cualquier medición individual. Promediar no mejora la precisión del instrumento en sí —eso lo sigue limitando el propio instrumento—, pero sí reduce el efecto de tu propia variabilidad al medir.</p>
-
     <p>La <b>notación científica</b> expresa cualquier cantidad como \(\text{cifras significativas} \times 10^{\text{exponente}}\), lo que la hace ideal para números extremadamente grandes o pequeños. La masa de la Tierra o el radio orbital de un electrón, por ejemplo, son mucho más manejables escritos como \(5{,}9736 \times 10^{24}\ \text{kg}\) o \(5{,}29 \times 10^{-11}\ \text{m}\) que con todos sus ceros de por medio.</p>
 
     <div class="rules-grid">
@@ -710,11 +692,6 @@
       <div class="rule-card"><div class="n">Regla 4</div><p style="margin:.3em 0 0; font-size:.9rem">En <b>multiplicación y división</b>, el resultado se reporta con el menor número de cifras significativas entre los factores que usaste.</p></div>
       <div class="rule-card"><div class="n">Regla 5</div><p style="margin:.3em 0 0; font-size:.9rem">En <b>suma y resta</b>, el resultado se reporta con el mismo número de decimales que el término con menos decimales — no con menos cifras significativas.</p></div>
       <div class="rule-card"><div class="n">Regla 6</div><p style="margin:.3em 0 0; font-size:.9rem">Un número entero exacto —como contar que hiciste 3 mediciones— se considera de precisión infinita: no limita las cifras significativas del resultado.</p></div>
-    </div>
-
-    <div class="callout" style="border-left-color:var(--bad)">
-      <div class="eyebrow" style="color:var(--bad)">Una advertencia que vale más que las seis reglas juntas</div>
-      <p style="margin:0"><b>Nunca inventés ceros.</b> Agregar un cero a la derecha de un número para que "parezca" tener más cifras significativas no aumenta la precisión de tu medición — la falsea. Si tu instrumento solo te permitió leer hasta \(12{,}4\) cm, escribí \(12{,}4\) cm; escribir \(12{,}40\) cm cuando en realidad no pudiste distinguir ese segundo decimal es reportar una precisión que jamás mediste. Las cifras significativas siempre deben reflejar lo que el instrumento realmente mostró, nunca lo que "conviene" para que el resultado se vea más preciso.</p>
     </div>
 
     <h3 style="margin-top:32px; font-size:1.1rem">Reglas de redondeo</h3>
@@ -826,6 +803,27 @@
   </div>
 </section>
 
+<!-- ============ 7. CONSEJOS PARA EL LABORATORIO ============ -->
+<section id="consejos">
+  <div class="wrap">
+    <div class="eyebrow">07 · Antes de tu primera sesión</div>
+    <h2 class="h">Consejos importantes para el laboratorio</h2>
+    <p class="lede">Tres ideas prácticas, más allá de la teoría, que vas a necesitar desde la primera semana de trabajo con el carrito y el riel.</p>
+
+    <h3 style="font-size:1.1rem">Medida directa vs. medida indirecta</h3>
+    <p>Una <b>medida directa</b> es la que leés tal cual en un instrumento, sin ningún cálculo de por medio: la balanza te muestra la masa, el cronómetro electrónico (Smart Timer) te muestra el tiempo, la rapidez o la aceleración del carrito al pasar por una fotocelda. Una <b>medida indirecta</b>, en cambio, no se lee de un instrumento: se calcula a partir de otras magnitudes que sí mediste directamente, combinándolas con una fórmula.</p>
+    <p>Un ejemplo que vas a vivir en el laboratorio: la aceleración del carrito la vas a obtener de <em>dos</em> formas distintas. Una directa —el Smart Timer te la muestra al pasar por la fotocelda— y otra indirecta, calculada a partir de la rapidez y el tiempo que sí mediste directamente:</p>
+    <div class="eq">\[ \bar{a} = \frac{\bar{v} - \bar{v}_0}{\bar{t}} \]</div>
+    <p style="margin-top:8px">Comparar el resultado directo contra el indirecto es, de hecho, una de las formas más comunes de comprobar si un modelo teórico —como el MRUA— describe bien lo que realmente está pasando.</p>
+
+    <h3 style="font-size:1.1rem; margin-top:30px">Por qué se repite una medición varias veces</h3>
+    <p>En el laboratorio vas a medir una misma cantidad varias veces en vez de conformarte con una sola lectura. La razón es que cada medición individual está afectada por pequeñas variaciones inevitables: dónde exactamente se suelta el carrito, vibraciones del riel, tu tiempo de reacción. Esas variaciones son aleatorias —unas veces la lectura sale un poco más alta, otras un poco más baja— y al repetir la medición y promediar los resultados, esas variaciones tienden a cancelarse entre sí, acercando el promedio al valor real más que cualquier lectura individual. Repetir la medición también te permite calcular qué tan dispersos están tus datos entre sí (con la desviación estándar), algo que vas a trabajar a fondo en la Experiencia 1 del curso.</p>
+
+    <h3 style="font-size:1.1rem; margin-top:30px">Nunca agregues ceros</h3>
+    <p>Al anotar tus datos en el laboratorio, registrá siempre todas las cifras significativas que el instrumento te muestra —ni una menos, ni una de más. Agregar un cero extra al final de un número no lo hace "más preciso": cambia cuántas cifras significativas tiene, y por lo tanto reporta una precisión que el instrumento nunca te dio. Por ejemplo, si el Smart Timer marca \(2{,}45\) s, anotá exactamente \(2{,}45\) s — ni \(2{,}450\) s (inventando una precisión que el instrumento no mostró) ni \(2{,}4\) s (descartando una cifra que sí midió).</p>
+  </div>
+</section>
+
 <footer>
   <div class="wrap">
     <h3>Fuentes y créditos</h3>
@@ -860,7 +858,7 @@
         {exp:-10, icon:"💠", label:"Átomo de hidrógeno", desc:"El átomo más simple, aún miles de veces más grande que su núcleo."},
         {exp:-7,  icon:"🦠", label:"Virus típico", desc:"Demasiado pequeño para el ojo humano; visible solo con microscopios especializados."},
         {exp:-3,  icon:"💅", label:"Grosor de una uña", desc:"El primer punto de esta escala perceptible a simple vista."},
-        {exp:0,   icon:"🧒", label:"Estatura de un niño pequeño", desc:"El metro: la escala en la que vivimos todos los días."},
+        {exp:0,   icon:"🧒", label:"Estatura promedio a los 4 años", desc:"El metro: la escala en la que vivimos todos los días."},
         {exp:2,   icon:"⚽", label:"Largo de una cancha de fútbol", desc:"Cien metros — la escala del deporte y la construcción."},
         {exp:7,   icon:"🌍", label:"Diámetro de la Tierra", desc:"Unos 12 700 km de un lado a otro del planeta."},
         {exp:9,   icon:"☀️", label:"Diámetro del Sol", desc:"Más de cien Tierras alineadas cabrían de un extremo a otro."},
@@ -945,20 +943,6 @@
   });
   slider.addEventListener("input", renderScale);
   renderScale();
-
-  // ---------- Calculadora de orden de magnitud ----------
-  const omInput = document.getElementById("omInput");
-  const omResult = document.getElementById("omResult");
-  omInput.addEventListener("input", ()=>{
-    const raw = omInput.value.trim().replace(",", ".");
-    if(raw === ""){ omResult.textContent = ""; return; }
-    const num = parseFloat(raw);
-    if(isNaN(num) || num === 0){ omResult.textContent = "Escribí un número distinto de cero."; return; }
-    const abs = Math.abs(num);
-    const exact = Math.log10(abs);
-    const order = Math.round(exact);
-    omResult.innerHTML = `Orden de magnitud: 10${toSuperscript(order)}  <span style="color:#6b7a72; font-weight:400;">(log₁₀ ≈ ${exact.toFixed(3)})</span>`;
-  });
 
   // ---------- Quizzes ----------
   document.querySelectorAll(".quiz").forEach(quiz=>{
